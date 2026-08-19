@@ -1,0 +1,30 @@
+{
+  "compressed_config": {
+    "ttl_seconds": 6.0,
+    "margin_seconds": 1.0,
+    "interval_seconds": 5.0,
+    "max_touches": 4
+  },
+  "elapsed_seconds": 20.05,
+  "touches": 4,
+  "touch_gaps_seconds": [
+    5.011,
+    5.005,
+    5.007
+  ],
+  "touch_offsets_from_start": [
+    5.026,
+    10.037,
+    15.042,
+    20.049
+  ],
+  "every_gap_under_ttl": true,
+  "every_gap_at_least_interval": true,
+  "every_request_carried_cache_control": true,
+  "stats": {
+    "touches_made": 4,
+    "touches_failed": 0,
+    "cache_read_tokens": 35200,
+    "output_tokens": 4
+  }
+}

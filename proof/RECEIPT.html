@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="receipt_gen.py (GRASP AI Receipt)">
+<title>GRASP · AI Receipt — prompt-cache-keepalive — Proven (falsification run)</title>
+<style>
+:root{
+  --desk:#0e1014; --desk2:#161a21;
+  --paper:#f4efe2; --ink:#1c1e24; --dim:#6f6a5c; --line:#c9c2ae;
+  --green:#0c7a3c; --greenbg:#e2f2e7; --greenln:#a4d6b8;
+  --red:#c1121f; --redbg:#fbe3e3; --redln:#eda3a8;
+  --band:#121419; --bandink:#eae8df; --amber:#d99a2b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 620px at 50% -12%, #1d222d 0%, var(--desk) 58%),
+    repeating-linear-gradient(0deg, var(--desk) 0 2px, var(--desk2) 2px 4px);
+  min-height:100vh;
+  font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color:var(--ink);
+  display:flex; justify-content:center;
+  padding:52px 18px 90px;
+}
+.desk{width:100%; max-width:568px}
+.receipt{
+  position:relative;
+  background:linear-gradient(180deg,var(--paper) 0%, var(--paper) 90%, #ece5d3 100%);
+  border:1px solid #2b2f3a; border-radius:2px;
+  box-shadow:0 34px 70px -22px rgba(0,0,0,.75), 0 10px 26px rgba(0,0,0,.5);
+  padding:30px 40px 34px;
+  transform:rotate(-.35deg);
+  transition:transform .5s ease;
+}
+.receipt:hover{transform:rotate(0deg)}
+.receipt::before,.receipt::after{
+  content:""; position:absolute; top:0; bottom:0; width:13px;
+  background-image:radial-gradient(circle at 50% 50%, var(--desk) 0 3.7px, transparent 4.2px);
+  background-size:13px 18px; background-position:0 5px;
+}
+.receipt::before{left:-6px}
+.receipt::after{right:-6px}
+.band{
+  background:var(--band); color:var(--bandink);
+  margin:-30px -40px 26px; padding:18px 40px 14px;
+  border-bottom:3px double #2c2f38;
+}
+.brand{font-size:20px; letter-spacing:.14em; font-weight:700}
+.brand .dim{color:var(--amber); padding:0 6px}
+.sub{font-size:10px; letter-spacing:.09em; color:#8d91a0; margin-top:5px; text-transform:uppercase}
+.meta{display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:11px}
+.recid{color:#6ee7a0; letter-spacing:.04em}
+.selfcheck{font-size:10px; padding:2px 9px; border:1px solid #3a3f4c; border-radius:99px; color:#9aa1b0}
+.selfcheck.ok{color:#6ee7a0; border-color:#2f6b4a}
+.selfcheck.bad{color:#ff8a94; border-color:#7a3338}
+.sec{
+  font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);
+  border-bottom:1px dashed var(--line); padding-bottom:6px; margin:26px 0 12px; font-weight:700;
+}
+.resp{font-size:13.5px; line-height:1.75; margin:0}
+.chip{
+  font-family:inherit; font-size:11px; background:#fff7df; color:#7a5a12;
+  border:1px solid #e0c983; border-radius:4px; padding:1px 5px; margin:0 1px;
+  cursor:pointer; vertical-align:1px;
+}
+.chip:hover{background:#ffe9ad}
+.ccard{
+  position:relative; border:1px solid var(--line); border-left:5px solid var(--line);
+  border-radius:3px; padding:13px 15px 11px; margin:13px 0; background:rgba(255,255,255,.4);
+}
+.ccard[data-verdict="verified"],.ccard[data-verdict="fuzzy"]{
+  border-left-color:var(--green);
+  background:linear-gradient(180deg,var(--greenbg), rgba(226,242,231,.45));
+}
+.ccard[data-verdict="not_found"]{
+  border-left-color:var(--red);
+  background:linear-gradient(180deg,var(--redbg), rgba(251,227,227,.45));
+}
+.cquote{font-size:13px; line-height:1.6; padding-right:92px}
+.cmark{color:var(--dim)}
+.stamp{
+  position:absolute; top:10px; right:10px; font-size:10px; font-weight:700; letter-spacing:.08em;
+  padding:4px 8px; border-radius:3px; border:2px solid; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18);
+  transform:rotate(2deg);
+}
+.stamp.ok{color:var(--green); border-color:var(--green)}
+.stamp.bad{color:var(--red); border-color:var(--red); transform:rotate(-2deg)}
+.cdetail{font-size:11px; color:var(--dim); margin-top:9px}
+.cdetail .mode{color:var(--green); font-weight:700}
+.ccard[data-verdict="not_found"] .cdetail .mode{color:var(--red)}
+.cnote{font-size:10.5px; color:#8a8473; margin-top:6px; font-style:italic}
+.csrc{font-size:10px; color:var(--dim); margin-top:7px}
+.ccard.flash{outline:3px solid var(--amber); outline-offset:2px}
+.src{
+  font-size:12px; border:1px solid var(--line); border-radius:3px; margin:8px 0;
+  background:rgba(255,255,255,.35);
+}
+.src summary{cursor:pointer; padding:9px 12px; list-style:none; user-select:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸ "; color:var(--dim)}
+.src[open] summary::before{content:"▾ "}
+.srctitle{font-weight:700}
+.srcmeta{color:var(--dim); font-size:10px}
+.srcurl{display:block; font-size:10px; color:#3b5b9a; padding:0 12px 7px; word-break:break-all}
+.srctext{
+  margin:0 10px 10px; padding:11px; background:#fffdf6; border:1px solid var(--line);
+  font-size:10.5px; line-height:1.7; max-height:150px; overflow:auto;
+  white-space:pre-wrap; word-break:break-word;
+}
+.grow{
+  display:flex; justify-content:space-between; align-items:baseline;
+  border:1px solid var(--line); padding:13px 15px; background:#fffdf6; border-radius:3px;
+}
+.glabel{font-size:10px; letter-spacing:.2em; color:var(--dim)}
+.gvalue{font-size:27px; font-weight:700}
+.tallyline{font-size:11px; color:var(--dim); margin-top:7px; display:block; text-align:right}
+.barcode{display:flex; gap:1px; height:34px; align-items:stretch; margin:12px 0 7px}
+.barcode .bar{flex:1 0 0}
+.barcode .bar.on{background:var(--ink)}
+.fphex{font-size:10px; word-break:break-all; color:var(--dim); line-height:1.65}
+.fpline{font-size:10px; color:var(--dim); margin-top:5px}
+.integrity{margin-top:12px; font-size:11px; padding:9px 11px; border-radius:3px; font-weight:700}
+.integrity.ok{color:var(--green); background:var(--greenbg); border:1px solid var(--greenln)}
+.integrity.bad{color:var(--red); background:var(--redbg); border:1px solid var(--redln)}
+.foot{margin-top:28px; border-top:2px dashed var(--line); padding-top:17px; text-align:center}
+.moat{font-size:15px; letter-spacing:.05em}
+.moat b{color:var(--green)}
+.floor{font-size:10px; color:var(--dim); margin-top:7px; line-height:1.65}
+.demos{font-size:10px; color:#a0522d; margin-top:9px}
+.actions{margin-top:15px; display:flex; gap:10px; justify-content:center}
+.actions button{
+  font-family:inherit; font-size:12px; padding:9px 17px; cursor:pointer; border-radius:3px;
+  background:var(--band); color:var(--bandink); border:1px solid #353a47;
+}
+.actions button:hover{background:#232833}
+.built{font-size:9px; color:#a8a291; margin-top:12px}
+@media print{
+  body{background:#fff; padding:0; display:block}
+  .receipt{transform:none; box-shadow:none; border:none; max-width:100%}
+  .receipt::before,.receipt::after{display:none}
+  .actions,.built{display:none}
+  .srctext{max-height:none}
+}
+</style>
+</head>
+<body>
+<main class="desk">
+  <article class="receipt" id="receipt">
+    <header class="band">
+      <div class="brand">GRASP<span class="dim">//</span>AI&nbsp;RECEIPT</div>
+      <div class="sub">governed reasoning &amp; signable provenance · cite.verify floor</div>
+      <div class="meta">
+        <span class="recid" id="recid">REC-FB30C78BB4B8</span>
+        <span class="selfcheck" id="selfcheck">self-check …</span>
+      </div>
+    </header>
+
+    <section class="claim">
+      <h2 class="sec">Claim</h2>
+      <p class="resp" id="response"></p>
+    </section>
+
+    <section class="cites">
+      <h2 class="sec">Citations · verified in this browser</h2>
+      <div id="citelist"></div>
+    </section>
+
+    <section class="srcs">
+      <h2 class="sec">Sources</h2>
+      <div id="srclist"></div>
+    </section>
+
+    <section class="grounding">
+      <h2 class="sec">Grounding</h2>
+      <div class="grow">
+        <span class="glabel">GROUNDING RATE</span>
+        <span class="gvalue" id="gvalue">—</span>
+      </div>
+      <span class="tallyline" id="tally"></span>
+    </section>
+
+    <section class="fp">
+      <h2 class="sec">Fingerprint · content-addressed</h2>
+      <div class="barcode" id="barcode" aria-hidden="true"></div>
+      <div class="fphex" id="fphex">fb30c78bb4b8d48b240edef754fe0f876cde9e20232da8f5dd75d45b6092b065</div>
+      <div class="fpline">sha256 of the canonical claim set (title · response · sources · citations) — recomputed live from the embedded data, no network</div>
+      <div class="integrity" id="integrity">verifying …</div>
+    </section>
+
+    <footer class="foot">
+      <div class="moat">Don't trust it — <b>witness it.</b></div>
+      <div class="floor">cite.verify arithmetic: exact substring → typographic-tolerant → not_found.<br>String match, not judgement. Open one file. No install. No network. No trust required.</div>
+      <div class="demos">demo receipt — c3 and c5 are intentionally fabricated to demonstrate detection.</div>
+      <div class="actions">
+        <button id="btnPrint" type="button">Print receipt</button>
+        <button id="btnRe" type="button">Re-run verification</button>
+      </div>
+      <div class="built">built deterministically by receipt_gen.py · same spec ⇒ same bytes</div>
+    </footer>
+  </article>
+</main>
+
+<script>
+window.RECEIPT_DATA = {
+  "title": "prompt-cache-keepalive — Proven (falsification run)",
+  "response": "# prompt-cache-keepalive — Proven\n\nA deterministic falsification run over the repo's own claims, in three layers,\nwitnessed end-to-end. Every claim in this report is bound to a verbatim quote —\nclick any **[n]** to see the exact span in the source.\n\n## Layer 0 — The shipped suite (the floor)\n\nThe repo's own suite passes, exactly as its README promises: [[cite:c10]] and\nthe probe-measured result is [[cite:c11]]. The suite is network-free by import\nscan, and the library itself never imports an LLM SDK — the injected-touch\ndesign is stated in the README [[cite:c8]] and holds across all 15 package\nfiles. Runtime dependencies are literally empty [[cite:c9]].\n\n## Layer 1 — 13 adversarial probes, 13 survivors\n\nThe keepalive defaults encode the 300s TTL premise [[cite:c1]] and derive the\n270s touch interval as TTL minus margin with an anti-busy-loop floor [[cite:c2]].\nThe loop is bounded by both the touch cap and the activity predicate\n[[cite:c3]], and a failed touch stops it immediately [[cite:c4]].\n\nThe README's headline economics reproduced exactly: 83,600 token-equivalents\nsaved on a 9-minute idle that resumes [[cite:c5]], breakeven resume probability\n0.174 [[cite:c6]], and — the honesty leg — the 67-minute cap-exhaustion regime\nis reported as a negative [[cite:c7]]. The at-scale framing is arithmetically\nconsistent [[cite:c25]].\n\nCompaction keeps the most-recent K turns byte-identical [[cite:c13]] and hits\nits stated ~4x on a typical 88k prefix [[cite:c14]] (probe-measured ratio 4.91).\nCOLD economics return COLD only where it net-saves [[cite:c15]]. The store is\nfail-closed: client scopes are denied by the allowlist [[cite:c16]], canonical\nsecret shapes are scrubbed before write [[cite:c17]], entries shred on page-back\n[[cite:c18]], and the probe measured 0600 files under a 0700 dir [[cite:c19]].\nThe plugin's Stop hook treats a refused write as a silent non-event\n[[cite:c20]], and SessionStart pages context back verbatim [[cite:c21]].\nAll 13 probe legs: [[cite:c12]].\n\n## Layer 2 — The witness (a real loop, compressed time)\n\nA live keepalive loop ran against a real localhost HTTP server with the TTL\nshrunk to 6s: 4 touches at gaps of 5.011 / 5.005 / 5.007 seconds — every gap\nunder TTL, every gap at least one interval, every request carrying the\ncache_control breakpoint. [[cite:c24]]\n\n## The premise — Anthropic's 5-minute TTL (external)\n\nThe fix only matters if the 5-minute TTL is real. Anthropic's own docs state\nthe cache minimum lifetime [[cite:c22]] and instruct callers to land within it\n[[cite:c23]].\n\n## GRASP responsibility mapping\n\n- **Polymorphism / Protected Variations** — the COLD store is an injectable\n  Protocol boundary [[cite:c28]].\n- **Controller** — one small pure boundary module behind three thin hook\n  wrappers [[cite:c29]].\n- **Indirection / Protected Variations** — the per-OS lock shim degrades\n  explicitly rather than crashing [[cite:c30]].\n- **Information Expert** — ring state is filesystem-authoritative, so fresh\n  instances and concurrent processes agree [[cite:c31]].\n\n## Honest limitations (the repo's own words)\n\nThe README says it prevents the miss but does not shrink the prefix\n[[cite:c26]], and that \"zero token cost\" is true only for the disk leg\n[[cite:c27]]. Nothing in this proof contradicts those boundaries.\n\n## The proof proves itself\n\nThe probe runner is deterministic: two runs are byte-identical — same SHA-256\nfor run 1 and run 2 [[cite:c32]]. A separate falsifier control (one deliberately\nmutated quote) rendered NOT-FOUND, proving the verifier is alive — a\nhallucinated citation cannot pass.\n\n**Verdict: the tool does what it says — every claim it makes that can be\nchecked without a provider, checks out.**\n",
+  "sources": [
+    {
+      "id": "readme",
+      "label": "readme",
+      "text": "# prompt-cache-keepalive\n\n**Your LLM prompt cache has a 5-minute memory. Give it a heartbeat.**\n\n[![CI](https://github.com/CodeTonight-SA/prompt-cache-keepalive/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeTonight-SA/prompt-cache-keepalive/actions/workflows/ci.yml)\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)\n[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)\n[![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)\n[![docs](https://img.shields.io/badge/docs-GitHub%20Pages-5ec8a0.svg)](https://codetonight-sa.github.io/prompt-cache-keepalive/)\n\nProvider-agnostic keepalive for LLM prompt caches — with a cost model that\n**proves** the savings instead of asserting them.\n\n> **The core insight.** Autonomous loops should pace **sub-270s wakes** (or a\n> keepalive touch) during idle. The Anthropic prompt cache has a **~5-minute\n> (300s) TTL**, so a wake under **~270s** keeps the prefix warm and the next\n> turn *reads* cache instead of *re-creating* it. Keepalive is worth it whenever\n> the session's **resume probability > 17.4%** (see [the breakeven](#it-proves-it-pays--and-tells-you-when-it-doesnt)).\n\n[**Documentation site →**](https://codetonight-sa.github.io/prompt-cache-keepalive/)\n\n```bash\npip install prompt-cache-keepalive\n```\n\n---\n\n## The 5-minute problem\n\nModern LLM APIs let you **cache a long conversation prefix**: pay full price\nonce, then ~0.1× on every later turn. But the cache has a short **idle TTL** —\nAnthropic's is **~5 minutes, sliding**. Step away for a coffee, and the cached\nprefix is **evicted on the provider's servers**. Your next turn reprocesses the\n*entire* prefix at full price.\n\n```\n  without keepalive                 with keepalive\n  ─────────────────                 ──────────────\n  turn  ─[ cache written ]          turn  ─[ cache written ]\n         · idle 6 min                      ♥ touch  (every 270s)\n         ✗ evicted                         ♥ touch   prefix stays warm\n  resume ████ full reprocess         resume ─[ cache read ]\n         ~110,000 tok-equiv                 ~8,800 tok-equiv\n```\n\nA touch is a **minimal request that re-uses the cached prefix**. A cache *read*\nrefreshes the TTL — so the prefix never goes cold and your next real turn is\ncheap.\n\n## 60-second start\n\n```python\nfrom prompt_cache_keepalive import PromptCacheKeepalive, KeepaliveConfig, TouchResult\n\n# You inject the touch — the library never imports an SDK (see examples/).\ndef touch() -> TouchResult:\n    resp = client.messages.create(\n        model=\"claude-opus-4-8\", max_tokens=1,\n        system=SYSTEM,                                   # last block: cache_control\n        messages=PREFIX + [{\"role\": \"user\", \"content\": \".\"}],\n    )\n    u = resp.usage\n    return TouchResult(ok=True, cache_read_tokens=u.cache_read_input_tokens,\n                       output_tokens=u.output_tokens)\n\nkeepalive = PromptCacheKeepalive(touch, KeepaliveConfig(ttl_seconds=300, margin_seconds=30))\nkeepalive.run(is_active=lambda: session_still_open())    # touches every 270s while active\n```\n\nFull Anthropic wiring → [`examples/anthropic_keepalive.py`](examples/anthropic_keepalive.py).\n\n## It proves it pays — and tells you when it doesn't\n\nA touch is **not free** (~0.1× the prefix). This package ships a cost model so\nyou can see exactly when keepalive wins. Costs are in *base-input-token-\nequivalents* (Anthropic: cache-write 1.25×, cache-read 0.10×).\n\n```python\nfrom prompt_cache_keepalive import CacheEconomics, net_savings, breakeven_resume_probability\n\necon = CacheEconomics(prefix_tokens=88_000)\nnet_savings(econ, idle_seconds=540, interval_seconds=270, max_touches=12, resume_probability=1.0)\n# -> 83_600.0   saved on a 9-minute idle that resumes\nbreakeven_resume_probability(econ, 540, 270, 12)\n# -> 0.174      keepalive wins whenever the session is >17% likely to resume\n```\n\n| Idle gap | Touches | Resumes? | Net (88k prefix) |\n|---|---|---|---|\n| 9 min | 2 | yes | **+83,600 tok** |\n| 9 min | 2 | no | −17,600 tok (wasted touches) |\n| 67 min (past cap) | 12 | yes | **−105,600 tok** (honest loss) |\n\nThe library **caps touches** (`max_touches`, default 12) near the breakeven\nagainst a single re-write, so a session that goes quiet for an hour can't bleed\ntokens forever — it stops and lets the cache expire. No silent waste.\n\n### \"Millions of tokens\" — the honest at-scale math\n\nA platform with 10,000 daily coding sessions, ~5 short coffee-break idles each\nover an 88k cached prefix, mostly resuming:\n\n```\n10,000 × 5 × ~83,600 saved  ≈  4.18 billion token-equivalents / day\n```\n\nEven at 1% addressable, ~42M token-equivalents a day. The win is real *because*\nit's bounded and conditional — the cost model is the proof, not the marketing.\n\n## Why it's provider-agnostic (and trivially testable)\n\nThe core never imports an LLM SDK. You inject a `touch_fn`; the library owns\nonly the **timing** and the **spend bound**:\n\n- works with any provider whose cache TTL is refreshed by re-use;\n- unit-tested with **zero network** (inject a fake `touch_fn` + `sleep`);\n- no secret handling inside the library.\n\n## Prefix compaction (complementary)\n\nThe keepalive prevents most misses. For the ones that slip through — first run,\nkeepalive not yet started, TTL tighter than expected — `compact_prefix` cheapens\nthe miss by shrinking what the provider must reprocess.\n\nIt keeps the system prompt and the most-recent K turns **byte-identical** (so\nthe provider can cache them immediately) and replaces older turns with a compact\ndeterministic digest. A typical 88k-token prefix compacts to ~20k tokens — a\n**4x reduction** on the miss cost.\n\n```python\nfrom prompt_cache_keepalive import compact_prefix, CompactionResult\n\nresult: CompactionResult = compact_prefix(\n    messages,           # full conversation history\n    system=SYSTEM,      # kept verbatim; helps cache re-warm after miss\n    keep_recent_turns=6,\n)\n# result.ratio  => ~4x or better on an 88k prefix\n# result.compacted  => send this to the provider on the next request\n```\n\n`compact_prefix` is **pure-stdlib and network-free**. The optional\n`llm_summariser` callback (default: deterministic head/tail digest) can be\nreplaced with any callable that returns a summary string — injection makes it\ntrivially testable.\n\n**What compaction does not do:** it does not prevent the miss (that is the\nkeepalive's job) and it does not warm the cache by itself. Run both: keepalive\nduring idle, compaction as the fallback when a miss happens anyway.\n\n## The COLD tier — a private local offload for long idles (new in 0.3)\n\nKeepalive (WARM) is the right tool for **short** idles — a coffee break, where\npinging beats re-writing. But what about an **overnight** gap, or a session you\n`/clear` and resume tomorrow? WARM can't help: past its spend cap the cache\nexpires anyway. That is what the **COLD tier** is for.\n\n**Three tiers, one cost-minimiser:**\n\n| Tier | What it is | Pays | Best for |\n|---|---|---|---|\n| **HOT** | the live context window | ~0.1× cached prefix per turn | active conversation |\n| **WARM** | keepalive-pinged server cache | ~0.1× per ping | short idle (coffee break) |\n| **COLD** | context evicted to a **private local store**, paged back **verbatim** | **0 provider tokens to store** | long/overnight idle + session boundaries |\n\n```python\nfrom prompt_cache_keepalive import (\n    ColdTierEconomics, should_offload_cold, Tier, FileRingStore, deny_unknown,\n)\n\n# Which tier wins for THIS idle gap? (returns COLD only where it net-saves)\ntier = should_offload_cold(\n    idle_seconds=40_000, interval_seconds=270, max_touches=12,\n    at_session_boundary=False, rederivation_tokens=200_000,\n    econ=ColdTierEconomics(prefix_tokens=100_000),\n)\n# -> Tier.COLD   (overnight gap on expensive-to-regenerate context)\n\n# The store is a stdlib, 0-dependency, mode-0600 file ring — never the system clipboard.\nstore = FileRingStore(scope_policy=deny_unknown())\nref = store.put(\"session-prefix\", durable_context, scope=\"grip\")   # redacted + scope-gated\nrestored = store.get(ref, scope=\"grip\")                            # byte-identical page-back\n```\n\n### The honest framing (read this — it is the whole point)\n\n> **\"Zero token cost\" is true only for the disk write/read leg.**\n\nA common misframing is \"offload context to disk and page it back for free\". That\nis a **category error**: a provider has exactly two prefix price tiers — a cache\n*write* (1.25×) and a cache *read* (0.10×) — and **disk is not a provider pricing\ntier**. Bytes paged back off disk into a live request re-enter as fresh tokens\nand bill as a cache **write**. There is no sub-0.10× tier.\n\nSo COLD's real, defensible win is **avoided re-derivation**, not cheap page-back:\nthe cost of *regenerating* context that is expensive to rebuild (re-reading\nfiles, re-running tools, re-thinking) and must be **verbatim** (a lossy summary\nwon't do). `should_offload_cold` returns `COLD` **only** in that regime —\n`WARM`/`HOT`/`NONE` everywhere COLD would lose. It inverts to a loss on\ncheap-to-rebuild context, and the API says so by returning a negative from\n`cold_net_vs_rederivation`.\n\n**COLD vs compaction:** orthogonal. COLD is *lossless* (relocates bytes\noff-wire); compaction is *lossy* (~4×, cheapens a miss you still pay). A mature\nloop runs both — offload durable-idle blocks to COLD, compact whatever still\nrides the live request.\n\n### Claude Code plugin (session-boundary offload)\n\nA thin plugin wires the COLD tier to Claude Code's `SessionStart` / `Stop` /\n`PreCompact` hooks (`.claude-plugin/plugin.json`). Its **honest scope is\nsession-boundary offload only**:\n\n- **It CAN**: losslessly offload durable context to the private store at a\n  boundary, and page it back **verbatim** on the next session — surviving\n  `/clear` and overnight idle at zero disk-leg token cost. Lossless where Claude\n  Code's native compaction is lossy.\n- **It CANNOT**: shrink Claude Code's *live* context window mid-turn. The harness\n  owns its own request loop and cache breakpoints; hooks fire **around** the loop,\n  never inside a turn. A restore re-injects bytes as **new** bottom-of-window\n  tokens (a fresh cache write), not an in-place restore.\n\nSo the plugin's measured value is **re-derivation-avoided + lossless\ncontinuity**, explicitly **not** \"lossless restore of the live window\" and **not**\nmid-session token saving.\n\n### Privacy & safety (non-negotiable)\n\nThe COLD store is a private mode-0600 file under a mode-0700 dir — **never the\ngeneral system clipboard** (which cross-device-syncs via Universal Clipboard and\nis readable by every clipboard manager: a leak vector for context, secrets, and\nclient data). Two fail-closed gates run before any write:\n\n1. **Scope allowlist** (load-bearing) — a session tagged client / financial /\n   named-org is **denied** COLD persistence entirely. Unshaped client data (a\n   bare client name, a day-rate, decision prose) has no secret *shape* a regex\n   could catch, so the sound control is **exclusion**, not redaction.\n2. **Secret redaction** (defence-in-depth) — canonical secret shapes (`sk-…`,\n   `ghp_…`, `AKIA…`, PEM keys) and keychain locators are scrubbed before write;\n   a redaction error **refuses** the write (never fail-open).\n\nReads are scope-checked too (a ref minted under one scope can't be read under\nanother), entries shred on page-back (no plaintext-at-rest), and a native named\npasteboard backend can be **injected** later via the `ColdStore` protocol without\ntouching the 0-dependency core.\n\n### Prove it pays — exogenously\n\n`scripts/dogfood-cold-tier.py` is a flag-gated A/B that measures the win via\nAnthropic's own usage fields (`cache_creation_input_tokens` etc.) — comparing\n**total billed tokens** of *(evict → COLD → verbatim restore)* against *(evict →\nre-derive via the LLM)*. It reports COLD a win **iff** the restore arm bills\nfewer tokens — never by counting page-back tokens in isolation (which would\nfalsify COLD by construction).\n\n## Honest limitations\n\n- **It prevents the miss; it doesn't shrink the prefix.** Pair it with\n  `compact_prefix` (above) to cheapen the misses that do slip through.\n  Different layers; use both.\n- **It only helps if the session resumes.** Below the breakeven resume\n  probability, don't run it — the model gives you the threshold.\n- **It works *within* the TTL, not *around* it.** There's no client-side way to\n  lengthen the window itself; if your provider offers a longer-cache tier,\n  prefer that.\n\n## For autonomous agents / harnesses\n\nIf you control the request loop (an agent, a scheduler), the same idea is a\n**sub-TTL wake**: schedule the next iteration `\u003c (ttl − margin)` seconds out so\nthe loop itself re-uses the cached prefix and never crosses eviction.\n`KeepaliveConfig.interval()` gives you that number.\n\n## API at a glance\n\n| Symbol | Purpose |\n|---|---|\n| `PromptCacheKeepalive(touch_fn, config, sleep)` | the loop: touch on a timer, bounded by the spend cap |\n| `KeepaliveConfig(ttl_seconds, margin_seconds, max_touches, ...)` | timing + spend bounds; `.interval()` = when to touch |\n| `TouchResult(ok, cache_read_tokens, ...)` | what your `touch_fn` returns |\n| `CacheEconomics(prefix_tokens, cache_write_mult, cache_read_mult)` | the price model |\n| `net_savings(...)`, `breakeven_resume_probability(...)` | prove (or disprove) the win for your numbers |\n| `ColdTierEconomics(...)`, `should_offload_cold(...)`, `Tier` | the 3-tier (HOT/WARM/COLD) cost-minimiser; COLD only where it net-saves |\n| `FileRingStore(...)`, `ColdStore`, `RingConfig`, `ColdRef` | the private, lossless, 0-dep local COLD store (mode-0600 file ring) |\n| `deny_unknown(...)`, `default_redactor(...)` | fail-closed scope allowlist + secret redaction run before every COLD write |\n\n## Development\n\n```bash\npip install -e \".[dev]\"\npytest -q          # 95 tests, network-free\n```\n\n### Open risks (COLD tier — tracked, not hidden)\n\n- **Networked `$HOME` (NFS/SMB):** POSIX advisory locks are documented-unreliable\n  over networked mounts without a working lock daemon. The file ring's\n  concurrency is sound on **local** filesystems; it does not claim safety on a\n  networked home.\n- **`restore_fraction` is a tuning knob, not yet benchmarked:** the break-even\n  inverts on cheap-to-rebuild context; only the live dogfood across real sessions\n  settles the right default.\n- **Double-pay hazard:** if a restored COLD prefix is injected *and* the model\n  then re-reads the source anyway, you pay restore + re-derivation. Treat a\n  paged-back block as authoritative (a prompt-framing contract, not a code\n  guarantee).\n\n## License\n\nMIT — see [LICENSE](LICENSE).\n"
+    },
+    {
+      "id": "keepalive",
+      "label": "keepalive",
+      "text": "\"\"\"Provider-agnostic prompt-cache keepalive.\n\nThe problem\n-----------\nMost LLM prompt caches evict a cached conversation prefix after a short idle\nTTL (Anthropic's is ~5 minutes, sliding). The next real turn after the window\nlapses must reprocess the ENTIRE prefix at full (cache-write) price instead of\nthe ~0.1x cache-read price. For an 88k-token prefix that is a ~110k-token-\nequivalent penalty on every resumed-after-idle turn.\n\nThe fix\n-------\nBefore the window lapses, issue a minimal \"touch\" request that re-uses the\nexact cached prefix. A cache *read* refreshes the entry's TTL, so the prefix\nstays warm and the next real turn is a cheap cache read.\n\nDesign\n------\nThis module is provider-agnostic by construction (dependency inversion): it\nnever imports any LLM SDK. The caller injects a ``touch_fn`` that performs the\nminimal cache-reusing request and returns a :class:`TouchResult`. That makes\nthe keepalive (a) unit-testable with zero network, (b) usable with any provider\nwhose cache TTL is refreshed by re-use, (c) free of any secret handling.\n\nHonesty bound\n-------------\nA touch is not free (~0.1x the prefix). Past a breakeven number of touches it\nis cheaper to let the cache expire and eat one re-write. ``KeepaliveConfig.\nmax_touches`` caps spend near that breakeven, and the keepalive only pays off\nif the session actually resumes. See :mod:`prompt_cache_keepalive.cost_model`.\n\"\"\"\nfrom __future__ import annotations\n\nimport time\nfrom dataclasses import dataclass\nfrom typing import Callable, Optional\n\n\n@dataclass\nclass TouchResult:\n    \"\"\"Outcome of one cache-touch request.\n\n    ``cache_read_tokens`` / ``cache_creation_tokens`` mirror the provider's\n    usage fields so callers can reconcile real spend against the cost model.\n    \"\"\"\n\n    ok: bool\n    cache_read_tokens: int = 0\n    cache_creation_tokens: int = 0\n    output_tokens: int = 0\n    error: Optional[str] = None\n\n\n@dataclass\nclass KeepaliveConfig:\n    \"\"\"Timing and spend bounds for the keepalive loop.\"\"\"\n\n    ttl_seconds: float = 300.0           # provider cache TTL (Anthropic 5-min default)\n    margin_seconds: float = 30.0         # touch early so a slow request still lands in-window\n    max_touches: int = 12                # spend cap near the breakeven vs one re-write\n    min_interval_seconds: float = 5.0    # floor; never busy-loop\n\n    def interval(self) -> float:\n        \"\"\"Seconds between touches: TTL minus margin, floored to avoid spin.\"\"\"\n        return max(self.min_interval_seconds, self.ttl_seconds - self.margin_seconds)\n\n\n@dataclass\nclass KeepaliveStats:\n    \"\"\"Running tally of keepalive activity (folded from each touch).\"\"\"\n\n    touches_made: int = 0\n    touches_failed: int = 0\n    cache_read_tokens: int = 0\n    output_tokens: int = 0\n\n\nclass PromptCacheKeepalive:\n    \"\"\"Keeps a provider prompt-cache warm by periodic minimal touches.\n\n    The injected ``touch_fn`` must issue ONE minimal request that re-uses the\n    exact cached prefix (same messages + same ``cache_control`` breakpoint) and\n    return a :class:`TouchResult`. This class owns only the *timing* and the\n    *spend bound* — it never talks to a provider directly.\n    \"\"\"\n\n    def __init__(\n        self,\n        touch_fn: Callable[[], TouchResult],\n        config: Optional[KeepaliveConfig] = None,\n        sleep: Callable[[float], None] = time.sleep,\n    ) -> None:\n        self._touch = touch_fn\n        self._cfg = config or KeepaliveConfig()\n        self._sleep = sleep\n        self.stats = KeepaliveStats()\n\n    def touch_once(self) -> TouchResult:\n        \"\"\"Issue a single touch and fold its usage into :attr:`stats`.\"\"\"\n        result = self._touch()\n        if result.ok:\n            self.stats.touches_made += 1\n            self.stats.cache_read_tokens += result.cache_read_tokens\n            self.stats.output_tokens += result.output_tokens\n        else:\n            self.stats.touches_failed += 1\n        return result\n\n    def run(self, is_active: Callable[[], bool]) -> KeepaliveStats:\n        \"\"\"Touch every interval while the session may still resume.\n\n        ``is_active()`` is the caller's \"the conversation may still resume\"\n        predicate (user still present, task queue non-empty, ...). The loop\n        exits the moment it returns False, when the spend cap is reached, or on\n        a touch error — it never spins past its bound.\n        \"\"\"\n        interval = self._cfg.interval()\n        while self.stats.touches_made \u003c self._cfg.max_touches and is_active():\n            self._sleep(interval)\n            if not is_active():\n                break\n            if not self.touch_once().ok:\n                break\n        return self.stats\n"
+    },
+    {
+      "id": "cost",
+      "label": "cost",
+      "text": "\"\"\"Economics of prompt-cache keepalive — the falsifiable savings model.\n\nAll costs are expressed in *base-input-token-equivalents* (multiply by your\nprovider's input price-per-Mtok for currency). Anthropic multipliers as of\n2026-05::\n\n    cache write (5-min):  1.25x base\n    cache read:           0.10x base\n    normal input:         1.00x base\n\nA cache *read* refreshes the entry's TTL at no extra write cost — that is the\nmechanism the keepalive exploits.\n\nThis model exists so the keepalive can *prove* it saves tokens rather than\nassert it, and it is deliberately honest about the regime where keepalive\nLOSES (long idle that exhausts the spend cap, or low resume probability).\n\nPer one idle gap, with ``R = rewrite cost`` and ``c = single cache-read cost``::\n\n    net_savings(p) = p * (R - c)  -  n * c          (cache stayed warm)\n\nwhere ``p`` is the probability the session resumes and ``n`` is the number of\ntouches. Breakeven resume probability is ``p* = n*c / (R - c)``. If the idle\nexceeds ``max_touches * interval`` the cache expires anyway and every touch is\npure waste on top of the re-write — the model returns negative savings and a\nbreakeven of 1.0 (never worth it) for that regime.\n\"\"\"\nfrom __future__ import annotations\n\nimport math\nfrom dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass CacheEconomics:\n    \"\"\"Per-prefix cache economics in base-input-token-equivalents.\"\"\"\n\n    prefix_tokens: int\n    cache_write_mult: float = 1.25\n    cache_read_mult: float = 0.10\n\n    def rewrite_cost(self) -> float:\n        \"\"\"Cost to re-establish the cache on a cold resume (one cache write).\"\"\"\n        return self.prefix_tokens * self.cache_write_mult\n\n    def read_cost(self) -> float:\n        \"\"\"Cost of one cache-read of the full prefix (a touch, or a warm resume).\"\"\"\n        return self.prefix_tokens * self.cache_read_mult\n\n\ndef touches_for_idle(idle_seconds: float, interval_seconds: float, max_touches: int) -> int:\n    \"\"\"Number of touches a given idle gap incurs, bounded by the spend cap.\"\"\"\n    if idle_seconds \u003c= 0 or interval_seconds \u003c= 0:\n        return 0\n    return min(max_touches, math.floor(idle_seconds / interval_seconds))\n\n\ndef _cache_expired_despite_touches(idle_seconds: float, interval_seconds: float, max_touches: int) -> bool:\n    \"\"\"True when the idle outlasts the capped touch budget, so the cache\n    expires anyway and the resume still pays a full re-write.\"\"\"\n    return idle_seconds > max_touches * interval_seconds\n\n\ndef cost_without_keepalive(econ: CacheEconomics, resumes: bool) -> float:\n    \"\"\"No keepalive: a resume after expiry re-writes the full prefix; a session\n    that never resumes costs nothing further.\"\"\"\n    return econ.rewrite_cost() if resumes else 0.0\n\n\ndef cost_with_keepalive(\n    econ: CacheEconomics,\n    n_touches: int,\n    resumes: bool,\n    cache_expired_despite_touches: bool = False,\n) -> float:\n    \"\"\"Keepalive: ``n_touches`` cache-reads during idle, plus the resume turn.\n\n    If touches kept the prefix warm the resume is a cheap read; if the cap was\n    exhausted and the cache expired anyway the resume re-writes.\"\"\"\n    touch_cost = n_touches * econ.read_cost()\n    if not resumes:\n        return touch_cost\n    resume_cost = econ.rewrite_cost() if cache_expired_despite_touches else econ.read_cost()\n    return touch_cost + resume_cost\n\n\ndef net_savings(\n    econ: CacheEconomics,\n    idle_seconds: float,\n    interval_seconds: float,\n    max_touches: int,\n    resume_probability: float,\n) -> float:\n    \"\"\"Expected token-equivalents saved by keepalive over one idle gap.\n\n    Positive = keepalive wins. Folds in the cap-exhaustion regime where a very\n    long idle expires the cache even with touches, making the touches pure\n    waste on top of the unavoidable re-write.\"\"\"\n    n = touches_for_idle(idle_seconds, interval_seconds, max_touches)\n    expired = _cache_expired_despite_touches(idle_seconds, interval_seconds, max_touches)\n    p = max(0.0, min(1.0, resume_probability))\n    exp_without = p * cost_without_keepalive(econ, True)\n    exp_with = (\n        p * cost_with_keepalive(econ, n, True, cache_expired_despite_touches=expired)\n        + (1.0 - p) * cost_with_keepalive(econ, n, False)\n    )\n    return exp_without - exp_with\n\n\ndef breakeven_resume_probability(\n    econ: CacheEconomics,\n    idle_seconds: float,\n    interval_seconds: float,\n    max_touches: int,\n) -> float:\n    \"\"\"Minimum resume probability for keepalive to be >= 0 EV over one gap.\n\n    Below this probability the expected touch waste on non-resuming sessions\n    exceeds the expected re-write saved on resuming ones — do not keepalive.\n    Returns 1.0 when keepalive can never win (cap exhausted: touches cost more\n    than the re-write they fail to avoid).\"\"\"\n    n = touches_for_idle(idle_seconds, interval_seconds, max_touches)\n    expired = _cache_expired_despite_touches(idle_seconds, interval_seconds, max_touches)\n    touch = n * econ.read_cost()\n    save_on_resume = cost_without_keepalive(econ, True) - cost_with_keepalive(\n        econ, n, True, cache_expired_despite_touches=expired\n    )\n    denom = save_on_resume + touch\n    if denom \u003c= 0:\n        return 1.0\n    return max(0.0, min(1.0, touch / denom))\n"
+    },
+    {
+      "id": "compaction",
+      "label": "compaction",
+      "text": "\"\"\"Prefix compaction — cheapen the unavoidable post-idle cache miss.\n\nThe keepalive prevents most misses; this module cheapens the ones that slip\nthrough (or the very first turn of a resumed session before keepalive starts).\n\nThe idea\n--------\nWhen a cache miss occurs the provider reprocesses the *entire* prefix at full\nprice.  Compaction shrinks what gets reprocessed: keep the system prompt and\nthe most-recent ``keep_recent_turns`` message pairs BYTE-IDENTICAL (so the\nprovider can cache them again immediately), and replace older turns with a\ncompact deterministic digest.  A 88k-token prefix becomes ~20k tokens, giving\nroughly a 4x reduction on the miss cost.\n\nWhat compaction does NOT do\n---------------------------\n* It does **not** prevent the miss — that is the keepalive's job.\n* It does **not** warm the cache — the compacted prefix must be sent to the\n  provider before a new cache entry exists.\n* It does **not** call any network endpoint.  The optional ``llm_summariser``\n  callback is dependency-injected; the default is a deterministic head/tail\n  digest that is network-free.\n\nComposing the two\n-----------------\nRun the keepalive during the idle period; if a miss happens anyway (first run,\nkeepalive not started, etc.) feed the compacted prefix to the next real request.\nThe two techniques address different failure modes and compose cleanly.\n\"\"\"\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom typing import Callable, Dict, List, Optional, Sequence, Union\n\n# ---------------------------------------------------------------------------\n# Types\n# ---------------------------------------------------------------------------\n\nMessage = Dict[str, object]\n\n\n@dataclass\nclass CompactionResult:\n    \"\"\"Outcome of one :func:`compact_prefix` call.\n\n    ``compacted`` is the new message list ready to send to the provider.\n    All statistics are in *estimated* tokens (chars / 4 heuristic; see\n    :func:`estimate_tokens` for the stated assumption).\n    \"\"\"\n\n    compacted: List[Message]\n    original_tokens: int\n    compacted_tokens: int\n    ratio: float\n    kept_verbatim_count: int  # number of messages kept byte-identical\n\n\n# ---------------------------------------------------------------------------\n# Token estimation\n# ---------------------------------------------------------------------------\n\ndef _content_chars(content: object) -> int:\n    \"\"\"Return character count for a message content field (str or block list).\"\"\"\n    if isinstance(content, str):\n        return len(content)\n    if isinstance(content, list):\n        return sum(len(str(b.get(\"text\", \"\"))) for b in content if isinstance(b, dict))\n    return 0\n\n\ndef estimate_tokens(text_or_messages: Union[str, Sequence[Message]]) -> int:\n    \"\"\"Heuristic token count: chars / 4 (GPT-family rule of thumb).\n\n    This is an *estimate*, not a provider-certified count.  Real counts vary\n    by model and tokeniser.  The heuristic is accurate to ±20% for typical\n    English prose and code, which is sufficient for compaction decisions.\n    \"\"\"\n    if isinstance(text_or_messages, str):\n        return max(1, len(text_or_messages) // 4)\n    total = sum(max(1, _content_chars(m.get(\"content\", \"\")) // 4) for m in text_or_messages)\n    return max(1, total)\n\n\n# ---------------------------------------------------------------------------\n# Internal digest helper\n# ---------------------------------------------------------------------------\n\n_HEAD_CHARS = 300\n_TAIL_CHARS = 200\n\n\ndef _digest_message(msg: Message) -> Message:\n    \"\"\"Return a compact role-tagged summary of *msg* (deterministic, no I/O).\"\"\"\n    role = msg.get(\"role\", \"unknown\")\n    content = msg.get(\"content\", \"\")\n    if not isinstance(content, str):\n        content = str(content)\n    if len(content) \u003c= _HEAD_CHARS + _TAIL_CHARS:\n        summary = content\n    else:\n        summary = content[:_HEAD_CHARS] + \" … \" + content[-_TAIL_CHARS:]\n    return {\"role\": role, \"content\": f\"[summary] {summary}\"}\n\n\n# ---------------------------------------------------------------------------\n# Public API\n# ---------------------------------------------------------------------------\n\ndef compact_prefix(\n    messages: Sequence[Message],\n    *,\n    system: Optional[str] = None,\n    target_tokens: int = 20_000,\n    keep_recent_turns: int = 6,\n    llm_summariser: Optional[Callable[[List[Message]], str]] = None,\n) -> CompactionResult:\n    \"\"\"Compact *messages* so a cache miss reprocesses far fewer tokens.\n\n    Parameters\n    ----------\n    messages:\n        The full conversation history (excluding the system prompt).\n    system:\n        Optional system prompt kept verbatim in the result (not counted in\n        ``kept_verbatim_count``; always preserved byte-identical).\n    target_tokens:\n        Soft target for the compacted message list.  The function keeps the\n        most-recent ``keep_recent_turns`` pairs verbatim regardless of whether\n        that already meets the target.\n    keep_recent_turns:\n        Number of the most-recent messages to preserve byte-identical.  These\n        are the turns the model needs for conversational coherence.\n    llm_summariser:\n        Optional injected callback that receives the *older* messages and\n        returns a single summary string.  When ``None`` (default), a\n        deterministic head/tail digest is used — no network, no secrets.\n\n    Returns\n    -------\n    CompactionResult\n        ``compacted`` is ready to send; ``ratio`` is original/compacted tokens\n        (higher is better; ≥ 4 on a typical 88k prefix).\n    \"\"\"\n    msgs = list(messages)\n    original_tokens = estimate_tokens(msgs)\n    if system:\n        original_tokens += estimate_tokens(system)\n\n    # Split: recent (kept verbatim) vs older (to be digested)\n    recent = msgs[-keep_recent_turns:] if keep_recent_turns \u003c len(msgs) else msgs\n    older = msgs[: max(0, len(msgs) - keep_recent_turns)]\n\n    # Summarise older turns\n    if not older:\n        digest_messages: List[Message] = []\n    elif llm_summariser is not None:\n        summary_text = llm_summariser(older)\n        digest_messages = [{\"role\": \"user\", \"content\": f\"[context summary] {summary_text}\"}]\n    else:\n        digest_messages = [_digest_message(m) for m in older]\n\n    compacted_msgs = digest_messages + recent\n    compacted_tokens = estimate_tokens(compacted_msgs)\n    if system:\n        compacted_tokens += estimate_tokens(system)\n\n    ratio = original_tokens / compacted_tokens if compacted_tokens > 0 else 1.0\n\n    return CompactionResult(\n        compacted=compacted_msgs,\n        original_tokens=original_tokens,\n        compacted_tokens=compacted_tokens,\n        ratio=ratio,\n        kept_verbatim_count=len(recent),\n    )\n"
+    },
+    {
+      "id": "coldecon",
+      "label": "coldecon",
+      "text": "\"\"\"COLD-tier economics — the third tier below HOT (live) and WARM (keepalive).\n\nThe honest framing (read this before believing the pitch)\n---------------------------------------------------------\nA common misframing is \"evict context to disk, page it back for free, save\ntokens\". That is a CATEGORY ERROR and :mod:`prompt_cache_keepalive.cost_model`\nalready refutes it: a provider has exactly two prefix price tiers — a cache\n*write* at ``1.25x`` and a cache *read* at ``0.10x`` — and **disk is not a\nprovider pricing tier**. Bytes paged back off local disk into a live request\nre-enter as fresh tokens and bill as a cache WRITE (``1.25x``), byte-identical\nto ``cost_without_keepalive(resumes=True)``. There is no sub-``0.10x`` tier.\n\nSo \"zero token cost\" is TRUE only for the disk write/read leg and is quarantined\nto that leg everywhere in this package. The defensible benefit of COLD is **not**\n\"cheap page-back\" — it is **avoided RE-DERIVATION** of context that is\n\n    * expensive to regenerate (re-reading files, re-running tools, re-thinking),\n    * required VERBATIM (a lossy summary will not do), and\n    * idle long enough (or across a session boundary) that WARM cannot help.\n\nCOLD's win is ``rederivation_tokens_avoided - restore_cost``. It INVERTS to a\nloss on cheap-to-rebuild context — so :func:`should_offload_cold` gates COLD to\nexactly the regime where it net-saves and returns WARM / HOT / nothing\neverywhere it would lose.\n\nThe tier map over idle duration ``tau`` (one piecewise cost-minimiser)\n---------------------------------------------------------------------\nDisjoint bands, each tier strictly dominating in its own band (no oscillation)::\n\n    tau \u003c interval                              -> HOT   (do nothing; cache live)\n    interval \u003c= tau \u003c= max_touches*interval     -> WARM  (resume is a 0.10x read;\n        AND session live                                 COLD here LOSES at 1.25x)\n    tau > max_touches*interval (overnight)      -> compare do-nothing (1.25x) vs\n        AND session live                                 COLD; pick cheaper\n    session boundary (/clear, process death)    -> COLD iff it beats RE-DERIVATION\n                                                     (no do-nothing baseline: the\n                                                      transcript is already gone)\n\nCOLD and compaction stay ORTHOGONAL: COLD is lossless (relocates bytes off-wire);\ncompaction is lossy (~4x, cheapens a miss you still pay). A mature loop runs\nboth. They share the verbatim contract — compaction's ``kept_verbatim_count``\ntail is exactly the turns COLD pages back intact.\n\"\"\"\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom enum import Enum\n\nfrom .cost_model import CacheEconomics\n\n\nclass Tier(str, Enum):\n    \"\"\"Which cost tier a block belongs in for a given idle gap.\"\"\"\n\n    HOT = \"hot\"          # live window; cache still warm; do nothing\n    WARM = \"warm\"        # keepalive-pinged server cache; resume is a cheap read\n    COLD = \"cold\"        # evict to private local store; page back verbatim\n    NONE = \"none\"        # do nothing (COLD would lose; no action warranted)\n\n\n@dataclass(frozen=True)\nclass ColdTierEconomics:\n    \"\"\"COLD-tier costs in base-input-token-equivalents (matches CacheEconomics).\n\n    ``restore_fraction`` is the share of the prefix actually re-injected on a\n    page-back (you rarely restore the whole thing — typically the hot slice the\n    model needs, mirroring ``compact_prefix``'s ``keep_recent_turns`` tail). It\n    is a tuning knob, not a measured constant; the W6 dogfood settles it live.\n    \"\"\"\n\n    prefix_tokens: int\n    restore_fraction: float = 0.25\n    cache_write_mult: float = 1.25\n\n    def store_cost(self) -> float:\n        \"\"\"Provider-token cost to WRITE context to the COLD store: zero.\n\n        This is the structural advantage and the ONLY thing that is free — it is\n        a local disk write, no bytes cross the wire. (Disk I/O latency exists but\n        is not a provider-token cost; do not conflate the two.)\n        \"\"\"\n        return 0.0\n\n    def restore_cost(self) -> float:\n        \"\"\"Provider-token cost to PAGE BACK the restored slice.\n\n        Page-back re-injects bytes as new tokens => a cache WRITE at\n        ``cache_write_mult``. Disk is not a provider tier, so this is NOT a\n        ``0.10x`` read — it is ``1.25x`` on the restored fraction. The honest\n        cost the naive pitch ignores.\n        \"\"\"\n        return self.prefix_tokens * self.restore_fraction * self.cache_write_mult\n\n    def cold_net_vs_rederivation(self, rederivation_tokens: float) -> float:\n        \"\"\"Net token-equivalents saved by COLD vs RE-DERIVING the same context.\n\n        Positive = COLD wins (avoided re-derivation exceeds the page-back write).\n        NEGATIVE = COLD loses (context was cheap to rebuild) — returned, not\n        hidden, exactly as :func:`net_savings` returns a negative in its loss\n        regime. The store leg is free, so the whole cost is the restore.\n        \"\"\"\n        return rederivation_tokens - (self.store_cost() + self.restore_cost())\n\n\ndef _warm_band_max_seconds(interval_seconds: float, max_touches: int) -> float:\n    \"\"\"Upper edge of WARM's band: the last touch the spend cap permits.\"\"\"\n    return max(0.0, interval_seconds) * max(0, max_touches)\n\n\ndef should_offload_cold(\n    idle_seconds: float,\n    interval_seconds: float,\n    max_touches: int,\n    at_session_boundary: bool,\n    rederivation_tokens: float,\n    econ: ColdTierEconomics,\n) -> Tier:\n    \"\"\"Pick the cost-minimising tier for one block over one idle gap.\n\n    Encodes the disjoint ``tau``-bands above. COLD is returned ONLY where it\n    net-saves; WARM/HOT/NONE everywhere it would lose. The single rule that makes\n    COLD honest: it fires only when ``cold_net_vs_rederivation`` is strictly\n    positive AND no cheaper live-session tier (HOT/WARM) covers the gap.\n    \"\"\"\n    cold_wins = econ.cold_net_vs_rederivation(rederivation_tokens) > 0\n\n    # Session boundary: transcript is gone. The real alternatives are\n    # RE-DERIVATION or loss — there is no do-nothing baseline. COLD iff it beats\n    # re-deriving; otherwise nothing can be done.\n    if at_session_boundary:\n        return Tier.COLD if cold_wins else Tier.NONE\n\n    # Live session, short gap: cache is still warm. Do nothing.\n    if idle_seconds \u003c interval_seconds:\n        return Tier.HOT\n\n    # Live session, WARM's band: a resume is a cheap 0.10x read. COLD here would\n    # pay 1.25x to page back what WARM keeps warm for ~0.10x — forbidden.\n    if idle_seconds \u003c= _warm_band_max_seconds(interval_seconds, max_touches):\n        return Tier.WARM\n\n    # Live session, overnight gap past the cap: WARM can no longer help (cache\n    # expires anyway -> do-nothing pays a 1.25x re-write). COLD competes against\n    # that re-write via avoided re-derivation; take it only if it wins.\n    return Tier.COLD if cold_wins else Tier.NONE\n"
+    },
+    {
+      "id": "coldstore",
+      "label": "coldstore",
+      "text": "\"\"\"The COLD store — a private, lossless, local context offload.\n\nWhat this is\n------------\nA place to put context bytes you have evicted from the live window so they\nsurvive idle gaps and session boundaries at zero PROVIDER-token cost, and page\nback BYTE-IDENTICAL on demand. (See :mod:`cold_economics` for why \"zero cost\"\nis only the disk leg — the page-back itself still bills as a cache write.)\n\nWhy a FILE, not the system clipboard or a named pasteboard\n----------------------------------------------------------\nThe decision is overdetermined by four independent axes, not aesthetics:\n\n* **0-dependency core** — a named ``NSPasteboard`` needs pyobjc; the file ring is\n  pure stdlib, so the package's 0-dep badge stays intact.\n* **Durability** — the proven win is OVERNIGHT survival. Every OS clipboard /\n  pasteboard is RAM-backed and dies on reboot/logoff. Only a file survives the\n  exact failure mode COLD exists for.\n* **Privacy** — a ``0600`` file (filesystem ACL gates read) is STRICTLY more\n  private than any named pasteboard, which any same-user process that knows the\n  name can read with no prompt — and the name lives in OSS source.\n* **Testability** — CI is ubuntu-only; the file ring is the only backend the\n  matrix can exercise.\n\nThe general system clipboard is NEVER used: it cross-device-syncs via Universal\nClipboard and every clipboard manager reads it — a leak vector for context,\nsecrets, and client data.\n\nBackend shape\n-------------\n:class:`ColdStore` is a ``Protocol`` so a native pasteboard backend can be\ninjected later (deliverable B / an optional extra) without touching callers —\nthe dependency-inversion ethos of the rest of the package. The 0-dep default,\nand the only backend shipped in core, is :class:`FileRingStore`.\n\nSafety contract (every backend must honour)\n-------------------------------------------\n* A ``Redactor`` runs BEFORE every write and FAILS CLOSED (a redaction error\n  refuses the write — never writes cleartext).\n* Reads are SCOPE-CHECKED before returning bytes (channel-scope isolation holds\n  at the cache layer, not just messaging).\n* Entries are namespaced ``pck-cold-\u003cscope>-`` so a human (or a clipboard\n  manager, for a future pasteboard backend) can recognise them.\n* On overflow the ring REFUSES or evicts oldest — it never silently truncates a\n  stored blob (a torn blob would break the lossless contract).\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport os\nimport time\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Callable, List, Optional, Protocol, runtime_checkable\n\nfrom ._locking import file_lock\nfrom .cold_scope import ColdScopePolicy, deny_unknown\nfrom .redaction import Redactor, RedactionError, default_redactor\n\n_NAMESPACE_PREFIX = \"pck-cold\"\n_ENTRY_SUFFIX = \".cold\"\n\n\nclass CacheMiss(Exception):\n    \"\"\"Raised when a COLD ref cannot be paged back (evicted, expired, absent).\n\n    A typed miss, never a silent ``None`` masquerading as content — the caller\n    must decide to re-derive, not accidentally proceed on empty context.\n    \"\"\"\n\n\n@dataclass(frozen=True)\nclass ColdRef:\n    \"\"\"Opaque handle to a stored COLD entry. Carries its own scope for re-check.\"\"\"\n\n    key: str\n    scope: str\n    slot: int\n\n\n@runtime_checkable\nclass ColdStore(Protocol):\n    \"\"\"The injectable COLD-store boundary (dependency inversion).\"\"\"\n\n    def put(self, key: str, text: str, *, scope: str) -> ColdRef: ...\n    def get(self, ref: ColdRef, *, scope: str) -> str: ...\n    def evict(self, ref: ColdRef) -> None: ...\n    def list(self) -> List[ColdRef]: ...\n\n\n@dataclass\nclass RingConfig:\n    \"\"\"Bounds for the file ring. ``overflow`` governs the full-ring policy.\"\"\"\n\n    max_entries: int = 16\n    max_age_s: float = 86_400.0          # 24h: the overnight horizon COLD targets\n    overflow: str = \"evict_oldest\"        # \"refuse\" | \"evict_oldest\"\n    shred_on_pageback: bool = True        # zero+unlink a slot once paged back\n\n    def __post_init__(self) -> None:\n        if self.overflow not in (\"refuse\", \"evict_oldest\"):\n            raise ValueError(f\"overflow must be 'refuse' or 'evict_oldest', got {self.overflow!r}\")\n\n\ndef _default_cold_dir() -> Path:\n    \"\"\"Resolve the private COLD dir. Env override -> XDG state -> ~/.local/state.\"\"\"\n    env = os.environ.get(\"PROMPT_CACHE_COLD_DIR\")\n    if env:\n        return Path(env)\n    xdg = os.environ.get(\"XDG_STATE_HOME\")\n    base = Path(xdg) if xdg else Path.home() / \".local\" / \"state\"\n    return base / \"prompt-cache-keepalive\" / \"cold\"\n\n\nclass FileRingStore:\n    \"\"\"Stdlib-only, mode-0600 file ring. The 0-dependency default COLD backend.\n\n    Each entry is written to a monotonic slot via temp-file -> ``fsync`` ->\n    ``os.replace`` (atomic, crash-safe: a reader sees whole-old or whole-new,\n    never a torn write). State is FILESYSTEM-authoritative — slots are derived\n    from existing files under a per-OS advisory lock, so concurrent processes and\n    fresh instances stay consistent and no write is lost. No non-stdlib import\n    appears anywhere in this module's import graph.\n    \"\"\"\n\n    def __init__(\n        self,\n        config: Optional[RingConfig] = None,\n        *,\n        cold_dir: Optional[Path] = None,\n        redactor: Optional[Redactor] = None,\n        scope_policy: Optional[ColdScopePolicy] = None,\n        namespace: str = \"default\",\n        clock: Callable[[], float] = time.time,\n    ) -> None:\n        self._cfg = config or RingConfig()\n        self._dir = cold_dir or _default_cold_dir()\n        self._redactor = redactor or default_redactor()\n        self._scope = scope_policy or deny_unknown()\n        self._ns = namespace\n        self._clock = clock\n        self._dir.mkdir(parents=True, exist_ok=True, mode=0o700)\n        self._lock_path = self._dir / \".ring.lock\"\n\n    # -- internal helpers (filesystem is authoritative, not in-memory) -------\n    #\n    # State lives ON DISK, not in instance memory: slot numbers are derived from\n    # the existing slot files under the lock, and listing scans the directory.\n    # This is what makes the ring correct across CONCURRENT processes and FRESH\n    # store instances (a new SessionStart process must see a prior Stop's dump).\n\n    def _slot_path(self, slot: int) -> Path:\n        return self._dir / f\"{_NAMESPACE_PREFIX}-{self._ns}-{slot:06d}{_ENTRY_SUFFIX}\"\n\n    def _existing_slots(self) -> List[int]:\n        \"\"\"Slot numbers currently on disk for this namespace, ascending.\"\"\"\n        slots: List[int] = []\n        prefix = f\"{_NAMESPACE_PREFIX}-{self._ns}-\"\n        for p in self._dir.glob(f\"{prefix}*{_ENTRY_SUFFIX}\"):\n            stem = p.name[len(prefix):-len(_ENTRY_SUFFIX)]\n            if stem.isdigit():\n                slots.append(int(stem))\n        return sorted(slots)\n\n    def _next_slot(self) -> int:\n        \"\"\"One past the highest slot on disk — monotonic, collision-free under\n        the lock even across processes (each reads the shared directory).\"\"\"\n        existing = self._existing_slots()\n        return (existing[-1] + 1) if existing else 0\n\n    def _atomic_write(self, path: Path, data: str) -> None:\n        \"\"\"temp -> fsync -> os.replace, with a Windows sharing-violation retry.\n\n        ``os.replace`` can raise ``PermissionError`` on Windows when a reader has\n        the target open; a bounded retry recovers (POSIX never hits this, which\n        is exactly why the ubuntu-only CI cannot see the gap). The temp name\n        carries the PID so concurrent writers never collide on the temp file.\"\"\"\n        tmp = path.with_suffix(path.suffix + f\".tmp{os.getpid()}\")\n        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)\n        try:\n            os.write(fd, data.encode(\"utf-8\"))\n            os.fsync(fd)\n        finally:\n            os.close(fd)\n        os.chmod(tmp, 0o600)\n        for attempt in range(5):\n            try:\n                os.replace(tmp, path)\n                return\n            except PermissionError:  # pragma: no cover - Windows-only path\n                if attempt == 4:\n                    raise\n                time.sleep(0.02 * (attempt + 1))\n\n    def _encode(self, key: str, scope: str, payload: str) -> str:\n        \"\"\"One-line JSON header + payload so a ref is reconstructible cross-process.\"\"\"\n        header = json.dumps({\"key\": key, \"scope\": scope, \"written_at\": self._clock()})\n        return header + \"\\n\" + payload\n\n    @staticmethod\n    def _decode(raw: str) -> \"tuple[dict, str]\":\n        head, _, body = raw.partition(\"\\n\")\n        try:\n            meta = json.loads(head)\n        except json.JSONDecodeError:\n            return {}, raw\n        return (meta if isinstance(meta, dict) else {}), body\n\n    def _read_entry(self, slot: int) -> Optional[\"tuple[ColdRef, str, float]\"]:\n        \"\"\"Return (ref, payload, written_at) for a slot on disk, or None.\"\"\"\n        path = self._slot_path(slot)\n        if not path.exists():\n            return None\n        meta, body = self._decode(path.read_text(encoding=\"utf-8\"))\n        if \"key\" not in meta or \"scope\" not in meta:\n            return None\n        ref = ColdRef(key=str(meta[\"key\"]), scope=str(meta[\"scope\"]), slot=slot)\n        return ref, body, float(meta.get(\"written_at\", 0.0))\n\n    def _shred(self, path: Path) -> None:\n        \"\"\"Zero then unlink — no indefinite plaintext-at-rest after page-back.\"\"\"\n        try:\n            if path.exists():\n                size = path.stat().st_size\n                fd = os.open(path, os.O_WRONLY)\n                try:\n                    os.write(fd, b\"\\x00\" * size)\n                    os.fsync(fd)\n                finally:\n                    os.close(fd)\n                path.unlink()\n        except FileNotFoundError:\n            pass\n\n    def _prune_expired_locked(self) -> None:\n        \"\"\"Shred any on-disk slot older than max_age. Caller holds the lock.\"\"\"\n        now = self._clock()\n        for slot in self._existing_slots():\n            entry = self._read_entry(slot)\n            if entry is not None and now - entry[2] > self._cfg.max_age_s:\n                self._shred(self._slot_path(slot))\n\n    def _make_room_locked(self) -> None:\n        \"\"\"Enforce max_entries before a write. Caller holds the lock.\"\"\"\n        slots = self._existing_slots()\n        if len(slots) \u003c self._cfg.max_entries:\n            return\n        if self._cfg.overflow == \"refuse\":\n            raise CacheMiss(\"COLD ring full and overflow=refuse; not truncating\")\n        self._shred(self._slot_path(slots[0]))  # evict oldest by slot number\n\n    # -- public API ---------------------------------------------------------\n\n    def put(self, key: str, text: str, *, scope: str) -> ColdRef:\n        \"\"\"Redact, scope-check, then atomically store *text*. Fail-closed.\n\n        Order matters: the scope allowlist (load-bearing for unshaped client\n        data) is checked first, then the redactor (secret shapes) runs and any\n        redaction error REFUSES the write — cleartext never reaches disk.\n        \"\"\"\n        if not self._scope.is_cold_safe(scope):\n            raise PermissionError(f\"scope {scope!r} denied COLD persistence (fail-closed)\")\n        try:\n            safe = self._redactor(text)\n        except RedactionError as exc:\n            raise PermissionError(f\"redaction failed; refusing COLD write: {exc}\") from exc\n        with file_lock(self._lock_path):\n            self._prune_expired_locked()\n            self._make_room_locked()\n            slot = self._next_slot()           # derived from disk, not memory\n            path = self._slot_path(slot)\n            self._atomic_write(path, self._encode(key, scope, safe))\n            return ColdRef(key=key, scope=scope, slot=slot)\n\n    def get(self, ref: ColdRef, *, scope: str) -> str:\n        \"\"\"Page back *ref* BYTE-IDENTICAL. Scope-checked; typed miss on absence.\n\n        The scope guard makes channel isolation hold at the cache layer: a ref\n        minted under one scope cannot be read under another. Reads come straight\n        off disk, so a fresh store instance sees prior processes' writes.\"\"\"\n        if scope != ref.scope or not self._scope.is_cold_safe(scope):\n            raise PermissionError(f\"scope {scope!r} may not read ref scoped {ref.scope!r}\")\n        entry = self._read_entry(ref.slot)\n        if entry is None or entry[0].key != ref.key:\n            raise CacheMiss(f\"COLD ref {ref.key!r} slot {ref.slot} not present\")\n        data = entry[1]\n        if self._cfg.shred_on_pageback:\n            with file_lock(self._lock_path):\n                self._shred(self._slot_path(ref.slot))\n        return data\n\n    def evict(self, ref: ColdRef) -> None:\n        with file_lock(self._lock_path):\n            self._shred(self._slot_path(ref.slot))\n\n    def list(self) -> List[ColdRef]:\n        \"\"\"Refs currently on disk for this namespace (prunes expired first).\"\"\"\n        with file_lock(self._lock_path):\n            self._prune_expired_locked()\n        refs: List[ColdRef] = []\n        for slot in self._existing_slots():\n            entry = self._read_entry(slot)\n            if entry is not None:\n                refs.append(entry[0])\n        return refs\n"
+    },
+    {
+      "id": "redaction",
+      "label": "redaction",
+      "text": "\"\"\"Secret/PII redaction — defence-in-depth layer BEFORE every COLD write.\n\nWhere this sits in the safety model\n-----------------------------------\nThis is LAYER 2, not the load-bearing control. The primary control is the\nfail-closed scope allowlist in :mod:`cold_scope` — because redaction is\nrecall-bounded and cannot catch *unshaped* client data (a bare proper-noun\nclient name, a plain-integer day-rate, decision prose). A verbatim COLD dump is\ndominated by exactly that class, so the allowlist DENIES whole client-scoped\nsessions; this redactor is the second net for canonical secret SHAPES that might\nappear even in an allowed session.\n\nFail-closed\n-----------\nA :class:`Redactor` is ``Callable[[str], str]``. If it cannot complete it raises\n:class:`RedactionError`; the store turns that into a refused write. Cleartext\nnever reaches disk on a redaction failure — never fail-open.\n\nDeliberately NOT over-redacting\n-------------------------------\nA 64-hex *git SHA* or content hash is safe and load-bearing; destroying it would\nbreak the lossless contract. The secret-shaped 64-hex pattern therefore requires\na value-y context marker, and bare commit SHAs are left intact (tested).\n\"\"\"\nfrom __future__ import annotations\n\nimport re\nfrom typing import Callable, List, Pattern\n\nRedactor = Callable[[str], str]\n\n_REDACTED = \"[REDACTED]\"\n\n\nclass RedactionError(Exception):\n    \"\"\"Redaction could not complete — the caller MUST refuse the write.\"\"\"\n\n\n# Canonical secret SHAPES. Each is a provider/credential token with a\n# recognisable, low-false-positive prefix or structure.\n_SECRET_PATTERNS: List[Pattern[str]] = [\n    re.compile(r\"sk-(?:ant-)?[A-Za-z0-9_\\-]{16,}\"),     # OpenAI / Anthropic keys\n    re.compile(r\"ghp_[A-Za-z0-9]{20,}\"),                  # GitHub PAT\n    re.compile(r\"github_pat_[A-Za-z0-9_]{20,}\"),          # GitHub fine-grained PAT\n    re.compile(r\"xox[baprs]-[A-Za-z0-9\\-]{10,}\"),         # Slack tokens\n    re.compile(r\"AKIA[0-9A-Z]{16}\"),                      # AWS access key id\n    re.compile(r\"AIza[0-9A-Za-z_\\-]{30,}\"),               # Google API key\n    re.compile(\n        r\"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----.*?-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----\",\n        re.DOTALL,\n    ),\n]\n\n# Keychain LOCATORS — not secrets themselves, but they name where a secret is.\n# Scrubbing them stops a COLD dump becoming a treasure map to the keychain.\n_LOCATOR_PATTERNS: List[Pattern[str]] = [\n    re.compile(r\"security\\s+find-generic-password[^\\n]*\"),\n    re.compile(r\"\\bgrip-[a-z0-9][a-z0-9\\-]{2,}\\b\"),       # grip-* service names\n]\n\n\ndef _redact_with(text: str, patterns: List[Pattern[str]]) -> str:\n    for pat in patterns:\n        text = pat.sub(_REDACTED, text)\n    return text\n\n\ndef default_redactor() -> Redactor:\n    \"\"\"Return the deterministic, network-free default redactor (fail-closed).\"\"\"\n\n    def _redactor(text: str) -> str:\n        try:\n            out = _redact_with(text, _SECRET_PATTERNS)\n            out = _redact_with(out, _LOCATOR_PATTERNS)\n            return out\n        except Exception as exc:  # noqa: BLE001 - any failure => refuse the write\n            raise RedactionError(str(exc)) from exc\n\n    return _redactor\n"
+    },
+    {
+      "id": "coldscope",
+      "label": "coldscope",
+      "text": "\"\"\"Scope allowlist — the LOAD-BEARING control for unshaped client data.\n\nWhy this, not redaction, is primary\n-----------------------------------\nA verbatim COLD dump of a client-scoped session is dominated by data with NO\nsecret shape: proper-noun client names, bare-integer day-rates, matter\nreferences, decision prose. A regex redactor cannot catch that class (it is\nrecall-bounded). The sound control is EXCLUSION: deny the whole scope rather than\ntry to scrub its content. (GRIP's own ``no-sensitive-financial-in-grip`` rule\nmandates exclusion, not redaction, for exactly this reason.)\n\nFail-closed by construction\n---------------------------\nA :class:`ColdScopePolicy` is ``is_cold_safe(scope) -> bool``. The default\n:func:`deny_unknown` policy DENIES any scope carrying a client / financial /\nnamed-org marker AND denies anything it does not positively recognise as safe.\nBetter to forgo the token saving than persist client bytes to a local store.\n\nIn the GRIP shim (deliverable B) this binds to ``lib/channel_scope_gate.py`` so\nreal client-scope detection drives the verdict; the OSS default takes an injected\n``is_cold_safe`` predicate.\n\"\"\"\nfrom __future__ import annotations\n\nimport re\nfrom dataclasses import dataclass\nfrom typing import Callable, List, Pattern\n\n# Markers that, if present in a scope tag, mean \"client/sensitive — never COLD\".\n_DENY_MARKERS: List[Pattern[str]] = [\n    re.compile(r\"\\bclient\\b\", re.IGNORECASE),\n    re.compile(r\"\\bdonna\\b\", re.IGNORECASE),\n    re.compile(r\"\\bsudonum\\b\", re.IGNORECASE),\n    re.compile(r\"\\bfinanc\", re.IGNORECASE),       # financ(e|ial)\n    re.compile(r\"\\binvoice\\b\", re.IGNORECASE),\n    re.compile(r\"\\bmatter\\b\", re.IGNORECASE),      # legal matter\n    re.compile(r\"\\bnda\\b\", re.IGNORECASE),\n]\n\n\n@dataclass(frozen=True)\nclass ColdScopePolicy:\n    \"\"\"Fail-closed allowlist deciding whether a scope may be COLD-persisted.\"\"\"\n\n    is_cold_safe: Callable[[str], bool]\n\n\ndef _has_deny_marker(scope: str) -> bool:\n    return any(p.search(scope) for p in _DENY_MARKERS)\n\n\n@dataclass(frozen=True)\nclass _AllowlistChecker:\n    \"\"\"Deny-on-unknown checker: a scope is safe only if it is on ``safe_scopes``\n    AND carries no deny marker. Anything unrecognised is denied.\"\"\"\n\n    safe_scopes: frozenset\n\n    def __call__(self, scope: str) -> bool:\n        if _has_deny_marker(scope):\n            return False\n        return scope in self.safe_scopes\n\n\ndef deny_unknown(safe_scopes: frozenset = frozenset({\"default\", \"grip\", \"hal\", \"session\"})) -> ColdScopePolicy:\n    \"\"\"Default policy: allow only explicitly-safe scopes; deny everything else.\n\n    A scope is COLD-safe iff it is in *safe_scopes* and carries no client/\n    financial/named-org marker. Unknown scope -> denied (fail-closed).\"\"\"\n    return ColdScopePolicy(is_cold_safe=_AllowlistChecker(safe_scopes=safe_scopes))\n\n\ndef allow_all_unsafe() -> ColdScopePolicy:\n    \"\"\"ESCAPE HATCH for tests / single-user non-sensitive use ONLY.\n\n    Allows every scope EXCEPT those carrying a deny marker. Never use this where\n    client data may flow — the deny markers are a backstop, not an allowlist.\"\"\"\n    return ColdScopePolicy(is_cold_safe=lambda scope: not _has_deny_marker(scope))\n"
+    },
+    {
+      "id": "boundary",
+      "label": "boundary",
+      "text": "\"\"\"Session-boundary offload/restore — the plugin's only real logic.\n\nKept deliberately small and pure so the three hook entry-points are thin\nwrappers. ``dump_cold_context`` writes a durable context blob to the COLD store\n(lossless, redacted, scope-gated). ``restore_cold_context`` pages the most recent\nblob back BYTE-IDENTICAL and returns it for the hook to emit on stdout.\n\nNeither function touches CC's live window or conversation array — they only read\ndurable context the caller hands them and round-trip it through the store. That\nconstraint is what keeps the plugin inside its honest scope (see package\ndocstring).\n\"\"\"\nfrom __future__ import annotations\n\nfrom typing import List, Optional\n\nfrom ..coldstore import CacheMiss, ColdRef, FileRingStore\n\n# A stable, recognisable key so a restore can find the latest boundary dump.\n_BOUNDARY_KEY = \"cc-session-boundary\"\n\n\ndef dump_cold_context(\n    store: FileRingStore,\n    context_text: str,\n    *,\n    scope: str = \"session\",\n) -> Optional[ColdRef]:\n    \"\"\"Offload *context_text* to the COLD store at a session boundary.\n\n    Returns the ref, or ``None`` if the scope gate / redactor refused the write\n    (fail-closed: a refusal is a non-event, never an exception that crashes the\n    hook and breaks the user's session).\"\"\"\n    if not context_text:\n        return None\n    try:\n        return store.put(_BOUNDARY_KEY, context_text, scope=scope)\n    except PermissionError:\n        # Scope-denied or redaction-refused: skip silently, do not break Stop.\n        return None\n\n\ndef restore_cold_context(\n    store: FileRingStore,\n    *,\n    scope: str = \"session\",\n) -> Optional[str]:\n    \"\"\"Page back the most recent boundary dump BYTE-IDENTICAL, or ``None``.\n\n    A typed :class:`CacheMiss` (evicted / expired / absent) becomes ``None`` so a\n    fresh session with no prior COLD context starts cleanly rather than erroring.\n    \"\"\"\n    refs: List[ColdRef] = [r for r in store.list() if r.key == _BOUNDARY_KEY]\n    if not refs:\n        return None\n    latest = refs[-1]\n    try:\n        return store.get(latest, scope=scope)\n    except (CacheMiss, PermissionError):\n        return None\n"
+    },
+    {
+      "id": "sstart",
+      "label": "sstart",
+      "text": "#!/usr/bin/env python3\n\"\"\"SessionStart hook: page back the most recent COLD boundary dump.\n\nEmits the restored context on stdout so a fresh / post-``/clear`` session\nre-acquires durable context VERBATIM. Re-injecting it bills as a fresh cache\nwrite (new bottom-of-window tokens) — this hook cannot, and does not claim to,\nrestore the live window in place. Its value is lossless continuity + avoided\nre-derivation.\n\"\"\"\nfrom __future__ import annotations\n\nfrom .. import coldstore\nfrom ._io import read_hook_payload\nfrom .boundary import restore_cold_context\n\n\ndef main() -> int:\n    payload = read_hook_payload()\n    scope = str(payload.get(\"scope\", \"session\"))\n    store = coldstore.FileRingStore()\n    restored = restore_cold_context(store, scope=scope)\n    if restored:\n        print(restored)\n    return 0\n\n\nif __name__ == \"__main__\":  # pragma: no cover\n    raise SystemExit(main())\n"
+    },
+    {
+      "id": "stop",
+      "label": "stop",
+      "text": "#!/usr/bin/env python3\n\"\"\"Stop hook: offload durable context to the COLD store at session end.\n\nLossless, redacted, scope-gated. A scope-denied or redaction-refused write is a\nsilent non-event (never breaks the Stop). This hook only writes disk; it never\ntouches the conversation array or any provider.\n\"\"\"\nfrom __future__ import annotations\n\nfrom .. import coldstore\nfrom ._io import durable_context_from, read_hook_payload\nfrom .boundary import dump_cold_context\n\n\ndef main() -> int:\n    payload = read_hook_payload()\n    scope = str(payload.get(\"scope\", \"session\"))\n    context_text = durable_context_from(payload)\n    store = coldstore.FileRingStore()\n    dump_cold_context(store, context_text, scope=scope)\n    return 0\n\n\nif __name__ == \"__main__\":  # pragma: no cover\n    raise SystemExit(main())\n"
+    },
+    {
+      "id": "io",
+      "label": "io",
+      "text": "\"\"\"Shared stdin/stdout plumbing for the CC hook entry-points (DRY).\n\nClaude Code hooks receive a JSON payload on stdin and may emit a small block on\nstdout. These helpers centralise the read/emit so the three hook scripts stay\nnear-trivial and identical in their I/O contract.\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport sys\nfrom typing import Dict\n\n\ndef read_hook_payload() -> Dict[str, object]:\n    \"\"\"Parse the hook JSON payload from stdin; ``{}`` on empty/malformed input.\n\n    Never raises — a hook that crashes on bad input would break the session it is\n    meant to help. A malformed payload degrades to \"do nothing\".\"\"\"\n    try:\n        raw = sys.stdin.read()\n    except Exception:  # noqa: BLE001\n        return {}\n    if not raw.strip():\n        return {}\n    try:\n        parsed = json.loads(raw)\n        return parsed if isinstance(parsed, dict) else {}\n    except json.JSONDecodeError:\n        return {}\n\n\ndef durable_context_from(payload: Dict[str, object]) -> str:\n    \"\"\"Extract the durable-context string a caller passes for offload.\n\n    Looks at the conventional keys CC-style payloads use. Returns \"\" when none is\n    present (then ``dump_cold_context`` no-ops).\"\"\"\n    for key in (\"cold_context\", \"durable_context\", \"transcript_excerpt\"):\n        val = payload.get(key)\n        if isinstance(val, str) and val:\n            return val\n    return \"\"\n"
+    },
+    {
+      "id": "hooks",
+      "label": "hooks",
+      "text": "{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 -m prompt_cache_keepalive.cc_plugin.session_start\"\n          }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 -m prompt_cache_keepalive.cc_plugin.stop\"\n          }\n        ]\n      }\n    ],\n    \"PreCompact\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 -m prompt_cache_keepalive.cc_plugin.pre_compact\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+    },
+    {
+      "id": "_locking",
+      "label": "_locking",
+      "text": "\"\"\"Per-OS advisory file lock — stdlib only, cross-platform.\n\nThe COLD ring is written by >=2 concurrent processes in the common case (two\n``claude`` sessions sharing a home dir). A fixed-slot cursor without a lock loses\nincrements under that race. POSIX has ``fcntl.flock``; Windows has\n``msvcrt.locking``; the two are a HARD fork (one is always absent). This shim\nhides the fork behind one ``file_lock(path)`` context manager.\n\nCaveat (documented, see README \"Open risks\"): POSIX advisory locks are\ndocumented-unreliable over networked mounts (NFS/SMB) without a working lock\ndaemon. This shim is sound on local filesystems; it does not claim safety on\nnetworked ``$HOME``.\n\"\"\"\nfrom __future__ import annotations\n\nimport os\nfrom contextlib import contextmanager\nfrom pathlib import Path\nfrom typing import Iterator\n\ntry:  # POSIX\n    import fcntl\n\n    _HAVE_FCNTL = True\nexcept ImportError:  # pragma: no cover - platform-dependent\n    _HAVE_FCNTL = False\n\ntry:  # Windows\n    import msvcrt\n\n    _HAVE_MSVCRT = True\nexcept ImportError:  # pragma: no cover - platform-dependent\n    _HAVE_MSVCRT = False\n\n\n@contextmanager\ndef file_lock(path: Path) -> Iterator[None]:\n    \"\"\"Acquire an exclusive advisory lock on *path* for the block's duration.\n\n    Uses ``fcntl`` on POSIX, ``msvcrt`` on Windows. If neither is available the\n    lock degrades to a no-op (single-process correctness only) rather than\n    crashing — explicit, not silent: a no-op lock on an exotic platform is the\n    documented fallback, not a guarantee.\n    \"\"\"\n    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)\n    try:\n        if _HAVE_FCNTL:\n            fcntl.flock(fd, fcntl.LOCK_EX)\n        elif _HAVE_MSVCRT:  # pragma: no cover - exercised on Windows CI only\n            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)\n        yield\n    finally:\n        try:\n            if _HAVE_FCNTL:\n                fcntl.flock(fd, fcntl.LOCK_UN)\n            elif _HAVE_MSVCRT:  # pragma: no cover\n                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)\n        finally:\n            os.close(fd)\n"
+    },
+    {
+      "id": "pyproject",
+      "label": "pyproject",
+      "text": "[build-system]\nrequires = [\"setuptools>=61\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"prompt-cache-keepalive\"\nversion = \"0.2.0\"\ndescription = \"Keep an LLM prompt cache warm across idle gaps — provider-agnostic, with a proven cost model.\"\nreadme = \"README.md\"\nlicense = { text = \"MIT\" }\nrequires-python = \">=3.9\"\nauthors = [{ name = \"CodeTonight\" }]\nkeywords = [\"llm\", \"anthropic\", \"prompt-cache\", \"caching\", \"tokens\", \"cost-optimization\"]\nclassifiers = [\n    \"Programming Language :: Python :: 3\",\n    \"License :: OSI Approved :: MIT License\",\n    \"Topic :: Scientific/Engineering :: Artificial Intelligence\",\n    \"Intended Audience :: Developers\",\n]\ndependencies = []\n\n[project.optional-dependencies]\ndev = [\"pytest>=7\"]\n\n[tool.setuptools.packages.find]\ninclude = [\"prompt_cache_keepalive*\"]\n"
+    },
+    {
+      "id": "probes",
+      "label": "probes",
+      "text": "#!/usr/bin/env python3\n\"\"\"Deterministic falsification probes for prompt-cache-keepalive (C01-C13).\n\nPure stdlib, zero network, zero provider calls. Exit 0 iff every claim\nsurvives the attack; each probe prints PASS + its evidence line. The output\nis deterministic (no timestamps, no temp paths) so two runs are byte-identical\n(idempotency leg H4).\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport os\nimport re\nimport stat\nimport subprocess\nimport sys\nimport tempfile\nimport threading\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\n\nfrom prompt_cache_keepalive import (  # noqa: E402\n    CacheEconomics, CompactionResult, FileRingStore, KeepaliveConfig, KeepaliveStats,\n    PromptCacheKeepalive, RingConfig, TouchResult, breakeven_resume_probability,\n    compact_prefix, estimate_tokens, net_savings, touches_for_idle,\n    ColdTierEconomics, should_offload_cold, Tier, deny_unknown, default_redactor,\n)\nfrom prompt_cache_keepalive.redaction import RedactionError  # noqa: E402\n\nRESULTS = []\ndef probe(name, fn):\n    fn()\n    RESULTS.append((\"PASS\", name))\n    print(f\"PASS {name}\")\n\ndef ev(claim, value, expect):\n    assert value == expect, f\"{claim}: got {value!r}, want {expect!r}\"\n    print(f\"  evidence {claim} = {value!r}\")\n\n# ---------------- C01/C02: defaults encode 300s TTL; interval = ttl - margin ----------------\ndef p01_defaults():\n    cfg = KeepaliveConfig()\n    ev(\"ttl_seconds\", cfg.ttl_seconds, 300.0)\n    ev(\"margin_seconds\", cfg.margin_seconds, 30.0)\n    ev(\"max_touches\", cfg.max_touches, 12)\n\ndef p02_interval():\n    ev(\"interval(300,30)\", KeepaliveConfig().interval(), 270.0)\n    ev(\"floor busy-loop (ttl=3,margin=2)\", KeepaliveConfig(ttl_seconds=3.0, margin_seconds=2.0).interval(), 5.0)\n    ev(\"custom floor (ttl=6,margin=1)\", KeepaliveConfig(ttl_seconds=6.0, margin_seconds=1.0, min_interval_seconds=5.0).interval(), 5.0)\n\n# ---------------- C03: loop cadence, cap, inactivity, error ----------------\nclass Fake:\n    def __init__(self, results, actives):\n        self.results = results; self.actives = list(actives); self.sleeps = []; self.calls = 0\n    def touch(self):\n        self.calls += 1\n        return self.results[self.calls - 1]\n    def sleep(self, s):\n        self.sleeps.append(s)\n    def active(self):\n        return self.actives.pop(0) if self.actives else self.actives[-1] if self.actives else True\n\ndef p03_loop():\n    ok = TouchResult(ok=True, cache_read_tokens=8800, output_tokens=1)\n    # cap: always active, cap 3 -> exactly 3 touches, 3 sleeps, loop exits\n    f = Fake([ok, ok, ok, ok], [True, True, True, True, True])\n    k = PromptCacheKeepalive(f.touch, KeepaliveConfig(max_touches=3), sleep=f.sleep)\n    st = k.run(f.active)\n    ev(\"cap touches\", st.touches_made, 3)\n    ev(\"cap sleeps\", f.sleeps, [270.0, 270.0, 270.0])\n    ev(\"cap stats read tokens\", st.cache_read_tokens, 26400)\n    ev(\"cap stats output tokens\", st.output_tokens, 3)\n    # inactivity from the start: zero touches, loop exits\n    f2 = Fake([ok], [False])\n    k2 = PromptCacheKeepalive(f2.touch, KeepaliveConfig(max_touches=3), sleep=f2.sleep)\n    st2 = k2.run(f2.active)\n    ev(\"inactive touches\", st2.touches_made, 0)\n    # inactivity mid-loop: touches until predicate flips\n    f3 = Fake([ok, ok], [True, True, False])\n    k3 = PromptCacheKeepalive(f3.touch, KeepaliveConfig(max_touches=3), sleep=f3.sleep)\n    st3 = k3.run(f3.active)\n    ev(\"mid-loop touches\", st3.touches_made, 1)\n    # touch error: break immediately, failure counted\n    f4 = Fake([TouchResult(ok=False, error=\"boom\")], [True, True, True, True])\n    k4 = PromptCacheKeepalive(f4.touch, KeepaliveConfig(max_touches=3), sleep=f4.sleep)\n    st4 = k4.run(f4.active)\n    ev(\"error touches_made\", st4.touches_made, 0)\n    ev(\"error touches_failed\", st4.touches_failed, 1)\n    # never busy-loops: every injected sleep >= min floor\n    assert all(s >= 5.0 for s in f.sleeps + f2.sleeps + f3.sleeps + f4.sleeps), \"busy-loop detected\"\n\n# ---------------- C04/C05: README economics numbers, exactly ----------------\ndef p04_econ():\n    econ = CacheEconomics(prefix_tokens=88_000)\n    ev(\"net 9min p=1\", net_savings(econ, 540, 270, 12, 1.0), 83_600.0)\n    be = breakeven_resume_probability(econ, 540, 270, 12)\n    ev(\"breakeven rounded\", round(be, 3), 0.174)\n    ev(\"net 9min p=0 (waste)\", net_savings(econ, 540, 270, 12, 0.0), -17_600.0)\n\ndef p05_cap_honesty():\n    econ = CacheEconomics(prefix_tokens=88_000)\n    ev(\"touches for 67min\", touches_for_idle(4020, 270, 12), 12)\n    ev(\"net 67min p=1 (honest loss)\", net_savings(econ, 4020, 270, 12, 1.0), -105_600.0)\n    ev(\"breakeven 67min (never worth it)\", breakeven_resume_probability(econ, 4020, 270, 12), 1.0)\n\n# ---------------- C06/C07: provider-agnostic, zero runtime deps ----------------\ndef p06_no_sdk():\n    stdlib = set(sys.stdlib_module_names) | {\"__future__\", \"prompt_cache_keepalive\"}\n    banned = {\"anthropic\", \"openai\", \"boto3\", \"botocore\", \"google.generativeai\",\n              \"bedrock\", \"requests\", \"httpx\", \"aiohttp\", \"urllib3\"}\n    offenders = []\n    for path in (ROOT / \"prompt_cache_keepalive\").rglob(\"*.py\"):\n        for line in path.read_text().splitlines():\n            m = re.match(r\"^\\s*(?:import|from)\\s+([a-zA-Z0-9_\\.]+)\", line)\n            if not m: continue\n            top = m.group(1).split(\".\")[0]\n            if top in banned:\n                offenders.append(f\"{path.name}:{line.strip()}\")\n    assert not offenders, f\"SDK imports found: {offenders}\"\n    print(f\"  evidence library import-graph top-levels: stdlib + package only (scan clean, {len(list((ROOT/'prompt_cache_keepalive').rglob('*.py')))} files)\")\n\ndef p07_zero_deps():\n    import tomllib\n    meta = tomllib.loads((ROOT / \"pyproject.toml\").read_text())\n    ev(\"project.dependencies\", meta[\"project\"][\"dependencies\"], [])\n\n# ---------------- C08: 95 tests, network-free, green ----------------\ndef p08_suite():\n    out = subprocess.run([sys.executable, \"-m\", \"pytest\", \"-q\"], cwd=ROOT,\n                         capture_output=True, text=True)\n    m = re.search(r\"(\\d+) passed\", out.stdout + out.stderr)\n    assert m, f\"pytest parse failed: {out.stdout[-500:]} {out.stderr[-500:]}\"\n    ev(\"pytest result\", m.group(0), \"95 passed\")\n    banned = re.compile(r\"\\b(socket|requests|httpx|aiohttp|urllib\\.request|http\\.client)\\b\")\n    hits = []\n    for path in (ROOT / \"tests\").rglob(\"*.py\"):\n        for line in path.read_text().splitlines():\n            if banned.search(line) and \"network-free\" not in line:\n                hits.append(f\"{path.name}:{line.strip()}\")\n    assert not hits, f\"network use in tests: {hits}\"\n    print(\"  evidence tests/ import-scan clean: no socket/requests/httpx/urllib/http.client\")\n\n# ---------------- C09: compaction ----------------\ndef p09_compaction():\n    system = \"S\" * 8000\n    msgs = [{\"role\": (\"user\" if i % 2 == 0 else \"assistant\"), \"content\": \"x\" * 4_300} for i in range(80)]\n    res = compact_prefix(msgs, system=system, keep_recent_turns=6)\n    ev(\"original tokens\", res.original_tokens, 88_000)\n    ev(\"kept_verbatim_count\", res.kept_verbatim_count, 6)\n    assert res.compacted[-6:] == msgs[-6:], \"recent turns not byte-identical\"\n    print(\"  evidence compacted[-6:] == messages[-6:] byte-identical (recent turns)\")\n    assert all(m[\"content\"].startswith(\"[summary] \") for m in res.compacted[:-6]), \"older turns not digested\"\n    assert all(len(str(m[\"content\"])) \u003c= 514 for m in res.compacted[:-6]), \"digest exceeded head/tail bound\"\n    print(\"  evidence every older turn replaced by [summary] head/tail digest (11+300+3+200 = 514 chars max)\")\n    ev(\"ratio >= 4\", res.ratio >= 4.0, True)\n    print(f\"  evidence ratio = {res.ratio:.2f}\")\n    # llm_summariser injection\n    res2 = compact_prefix(msgs, system=system, keep_recent_turns=6, llm_summariser=lambda older: \"CUSTOM-SUMMARY\")\n    assert res2.compacted[0][\"content\"] == \"[context summary] CUSTOM-SUMMARY\"\n    ev(\"llm_summariser injected\", res2.compacted[0][\"role\"], \"user\")\n    ev(\"estimate_tokens('abcd')\", estimate_tokens(\"abcd\"), 1)\n    ev(\"estimate_tokens('')\", estimate_tokens(\"\"), 1)\n\n# ---------------- C10: COLD tier economics ----------------\ndef p10_cold_econ():\n    econ = ColdTierEconomics(prefix_tokens=100_000)\n    tier = should_offload_cold(idle_seconds=40_000, interval_seconds=270, max_touches=12,\n                               at_session_boundary=False, rederivation_tokens=200_000, econ=econ)\n    ev(\"README example -> COLD\", tier, Tier.COLD)\n    ev(\"short idle -> HOT\", should_offload_cold(100, 270, 12, False, 200_000, econ), Tier.HOT)\n    ev(\"coffee break -> WARM\", should_offload_cold(1_000, 270, 12, False, 200_000, econ), Tier.WARM)\n    ev(\"overnight cheap rebuild -> NONE\", should_offload_cold(40_000, 270, 12, False, 1_000, econ), Tier.NONE)\n    ev(\"boundary win -> COLD\", should_offload_cold(40_000, 270, 12, True, 200_000, econ), Tier.COLD)\n    ev(\"boundary lose -> NONE\", should_offload_cold(40_000, 270, 12, True, 1_000, econ), Tier.NONE)\n    ev(\"cold net vs rederivation (cheap) negative\", econ.cold_net_vs_rederivation(10_000), -21_250.0)\n\n# ---------------- C11: COLD store safety ----------------\ndef p11_coldstore():\n    with tempfile.TemporaryDirectory() as td:\n        base = Path(td)\n        d0 = base / \"main\"\n        store = FileRingStore(cold_dir=d0)\n        # fail-closed scope allowlist (deny_unknown default)\n        try:\n            store.put(\"k\", \"client context\", scope=\"client\"); raise AssertionError(\"client scope allowed!\")\n        except PermissionError:\n            print(\"  evidence scope 'client' denied (fail-closed allowlist)\")\n        # allowlisted scope writes; file mode 0600, dir 0700\n        ref = store.put(\"k1\", \"payload-A\", scope=\"grip\")\n        slot = d0 / f\"pck-cold-default-{ref.slot:06d}.cold\"\n        ev(\"slot exists\", slot.exists(), True)\n        ev(\"file mode 0600\", stat.S_IMODE(slot.stat().st_mode), 0o600)\n        ev(\"dir mode 0700\", stat.S_IMODE(d0.stat().st_mode), 0o700)\n        # redaction before write: canonical secret shapes scrubbed, git SHA intact\n        secret = \"sk-ant-api03-abcdefghijklmnopqrstuvwxyz123456 ghp_abcdefghijklmnopqrstuvwxyz1234 AKIA1234567890ABCDEF commit 1a2b3c4d5e6f7890abcdef1234567890abcdef1234567890abcdef1234567890ab\"\n        r2 = store.put(\"k2\", secret, scope=\"grip\")\n        back = store.get(r2, scope=\"grip\")\n        ev(\"redacted\", \"[REDACTED]\" in back, True)\n        assert \"sk-ant-api03\" not in back and \"ghp_\" not in back and \"AKIA1234567890ABCDEF\" not in back\n        assert \"1a2b3c4d5e6f7890abcdef1234567890abcdef1234567890abcdef1234567890ab\" in back, \"git SHA over-redacted\"\n        print(\"  evidence secrets scrubbed; bare 64-hex git SHA left intact\")\n        # redaction failure refuses the write (fail-closed, never fail-open)\n        d2 = base / \"redactfail\"\n        store2 = FileRingStore(cold_dir=d2, redactor=lambda t: (_ for _ in ()).throw(RedactionError(\"boom\")))\n        try:\n            store2.put(\"k3\", \"anything\", scope=\"grip\"); raise AssertionError(\"redaction failure written!\")\n        except PermissionError:\n            print(\"  evidence redaction failure -> write refused (PermissionError)\")\n        ev(\"refused write left no file\", list(d2.glob(\"*.cold\")), [])\n        # scope-checked reads: cross-scope denied\n        try:\n            store.get(ref, scope=\"session\"); raise AssertionError(\"cross-scope read allowed!\")\n        except PermissionError:\n            print(\"  evidence cross-scope read denied (channel isolation)\")\n        # first page-back succeeds and shreds; a second page-back is a typed CacheMiss\n        first = store.get(ref, scope=\"grip\")\n        ev(\"page-back byte-identical\", first, \"payload-A\")\n        ev(\"shredded slot gone\", slot.exists(), False)\n        try:\n            store.get(ref, scope=\"grip\"); raise AssertionError(\"double page-back allowed!\")\n        except Exception as e:\n            ev(\"shred-on-pageback re-read\", type(e).__name__, \"CacheMiss\")\n        # ring overflow: refuse vs evict_oldest\n        d3 = base / \"refuse\"\n        s3 = FileRingStore(cold_dir=d3, config=RingConfig(max_entries=2, overflow=\"refuse\"))\n        s3.put(\"a\", \"1\", scope=\"grip\"); s3.put(\"b\", \"2\", scope=\"grip\")\n        try:\n            s3.put(\"c\", \"3\", scope=\"grip\"); raise AssertionError(\"overflow=refuse wrote past cap!\")\n        except Exception as e:\n            ev(\"overflow refuse\", type(e).__name__, \"CacheMiss\")\n        d4 = base / \"evict\"\n        s4 = FileRingStore(cold_dir=d4, config=RingConfig(max_entries=2, overflow=\"evict_oldest\"))\n        ra = s4.put(\"a\", \"1\", scope=\"grip\"); rb = s4.put(\"b\", \"2\", scope=\"grip\"); rc = s4.put(\"c\", \"3\", scope=\"grip\")\n        ev(\"evict_oldest slot0 gone\", (d4 / f\"pck-cold-default-{ra.slot:06d}.cold\").exists(), False)\n        # expiry prune with an injected, consistent clock\n        d5 = base / \"expiry\"\n        now = [0.0]\n        s5 = FileRingStore(cold_dir=d5, config=RingConfig(max_age_s=100.0), clock=lambda: now[0])\n        s5.put(\"old\", \"x\", scope=\"grip\")\n        now[0] = 1000.0\n        ev(\"expired pruned from list\", s5.list(), [])\n        ev(\"expired file shredded\", list(d5.glob(\"*.cold\")), [])\n        # atomic write: no temp remnants anywhere\n        ev(\"no tmp remnants\", list(base.rglob(\"*.tmp*\")), [])\n\n# ---------------- C12: CC plugin hooks ----------------\ndef p12_plugin():\n    with tempfile.TemporaryDirectory() as td:\n        env = {**os.environ, \"PROMPT_CACHE_COLD_DIR\": td}\n        def run(mod, stdin=\"\"):\n            return subprocess.run([sys.executable, \"-m\", f\"prompt_cache_keepalive.cc_plugin.{mod}\"],\n                                  input=stdin, capture_output=True, text=True, env=env, cwd=ROOT)\n        # Stop with durable context -> offloads\n        r = run(\"stop\", json.dumps({\"cold_context\": \"HELLO-CTX\"}))\n        ev(\"Stop hook exit\", r.returncode, 0)\n        store = FileRingStore(cold_dir=Path(td))\n        refs = store.list()\n        ev(\"Stop offloaded entry\", [x.key for x in refs], [\"cc-session-boundary\"])\n        # SessionStart -> pages back verbatim\n        r2 = run(\"session_start\", json.dumps({}))\n        ev(\"SessionStart exit\", r2.returncode, 0)\n        ev(\"SessionStart stdout verbatim\", r2.stdout, \"HELLO-CTX\\n\")\n        ev(\"paged-back entry shredded\", store.list(), [])\n        # PreCompact with transcript_excerpt -> offloads\n        run(\"pre_compact\", json.dumps({\"transcript_excerpt\": \"T-EXCERPT\"}))\n        ev(\"PreCompact offload\", [x.key for x in FileRingStore(cold_dir=Path(td)).list()], [\"cc-session-boundary\"])\n        # malformed payloads never crash the hook\n        for bad in (\"not json\", \"\", \"[]\"):\n            rb = run(\"stop\", bad)\n            ev(f\"malformed payload {bad!r} exit\", rb.returncode, 0)\n        # client scope: silent non-event, no crash\n        rc = run(\"stop\", json.dumps({\"cold_context\": \"client data\", \"scope\": \"client\"}))\n        ev(\"client-scope Stop exit\", rc.returncode, 0)\n\n# ---------------- C13: at-scale math internal consistency ----------------\ndef p13_at_scale():\n    ev(\"10k*5*83.6k = 4.18B\", 10_000 * 5 * 83_600, 4_180_000_000)\n    ev(\"1% addressable ~42M\", int(0.01 * 4_180_000_000), 41_800_000)\n\ndef main():\n    for name, fn in [\n        (\"C01 defaults encode 300s TTL\", p01_defaults),\n        (\"C02 interval 270s + busy-loop floor\", p02_interval),\n        (\"C03 loop cadence/cap/inactivity/error\", p03_loop),\n        (\"C04 README economics 83,600 / 0.174\", p04_econ),\n        (\"C05 cap-exhaustion honesty -105,600\", p05_cap_honesty),\n        (\"C06 provider-agnostic import graph\", p06_no_sdk),\n        (\"C07 zero runtime dependencies\", p07_zero_deps),\n        (\"C08 95 tests network-free green\", p08_suite),\n        (\"C09 compaction byte-identical tail + 4x\", p09_compaction),\n        (\"C10 COLD tier economics gates\", p10_cold_econ),\n        (\"C11 COLD store fail-closed safety\", p11_coldstore),\n        (\"C12 CC plugin boundary hooks\", p12_plugin),\n        (\"C13 at-scale math consistency\", p13_at_scale),\n    ]:\n        probe(name, fn)\n    print(f\"\\nALL {len(RESULTS)}/13 CLAIM PROBES PASSED\")\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+    },
+    {
+      "id": "probeslog",
+      "label": "probeslog",
+      "text": "  evidence ttl_seconds = 300.0\n  evidence margin_seconds = 30.0\n  evidence max_touches = 12\nPASS C01 defaults encode 300s TTL\n  evidence interval(300,30) = 270.0\n  evidence floor busy-loop (ttl=3,margin=2) = 5.0\n  evidence custom floor (ttl=6,margin=1) = 5.0\nPASS C02 interval 270s + busy-loop floor\n  evidence cap touches = 3\n  evidence cap sleeps = [270.0, 270.0, 270.0]\n  evidence cap stats read tokens = 26400\n  evidence cap stats output tokens = 3\n  evidence inactive touches = 0\n  evidence mid-loop touches = 1\n  evidence error touches_made = 0\n  evidence error touches_failed = 1\nPASS C03 loop cadence/cap/inactivity/error\n  evidence net 9min p=1 = 83600.0\n  evidence breakeven rounded = 0.174\n  evidence net 9min p=0 (waste) = -17600.0\nPASS C04 README economics 83,600 / 0.174\n  evidence touches for 67min = 12\n  evidence net 67min p=1 (honest loss) = -105600.0\n  evidence breakeven 67min (never worth it) = 1.0\nPASS C05 cap-exhaustion honesty -105,600\n  evidence library import-graph top-levels: stdlib + package only (scan clean, 15 files)\nPASS C06 provider-agnostic import graph\n  evidence project.dependencies = []\nPASS C07 zero runtime dependencies\n  evidence pytest result = '95 passed'\n  evidence tests/ import-scan clean: no socket/requests/httpx/urllib/http.client\nPASS C08 95 tests network-free green\n  evidence original tokens = 88000\n  evidence kept_verbatim_count = 6\n  evidence compacted[-6:] == messages[-6:] byte-identical (recent turns)\n  evidence every older turn replaced by [summary] head/tail digest (11+300+3+200 = 514 chars max)\n  evidence ratio >= 4 = True\n  evidence ratio = 4.91\n  evidence llm_summariser injected = 'user'\n  evidence estimate_tokens('abcd') = 1\n  evidence estimate_tokens('') = 1\nPASS C09 compaction byte-identical tail + 4x\n  evidence README example -> COLD = \u003cTier.COLD: 'cold'>\n  evidence short idle -> HOT = \u003cTier.HOT: 'hot'>\n  evidence coffee break -> WARM = \u003cTier.WARM: 'warm'>\n  evidence overnight cheap rebuild -> NONE = \u003cTier.NONE: 'none'>\n  evidence boundary win -> COLD = \u003cTier.COLD: 'cold'>\n  evidence boundary lose -> NONE = \u003cTier.NONE: 'none'>\n  evidence cold net vs rederivation (cheap) negative = -21250.0\nPASS C10 COLD tier economics gates\n  evidence scope 'client' denied (fail-closed allowlist)\n  evidence slot exists = True\n  evidence file mode 0600 = 384\n  evidence dir mode 0700 = 448\n  evidence redacted = True\n  evidence secrets scrubbed; bare 64-hex git SHA left intact\n  evidence redaction failure -> write refused (PermissionError)\n  evidence refused write left no file = []\n  evidence cross-scope read denied (channel isolation)\n  evidence page-back byte-identical = 'payload-A'\n  evidence shredded slot gone = False\n  evidence shred-on-pageback re-read = 'CacheMiss'\n  evidence overflow refuse = 'CacheMiss'\n  evidence evict_oldest slot0 gone = False\n  evidence expired pruned from list = []\n  evidence expired file shredded = []\n  evidence no tmp remnants = []\nPASS C11 COLD store fail-closed safety\n  evidence Stop hook exit = 0\n  evidence Stop offloaded entry = ['cc-session-boundary']\n  evidence SessionStart exit = 0\n  evidence SessionStart stdout verbatim = 'HELLO-CTX\\n'\n  evidence paged-back entry shredded = []\n  evidence PreCompact offload = ['cc-session-boundary']\n  evidence malformed payload 'not json' exit = 0\n  evidence malformed payload '' exit = 0\n  evidence malformed payload '[]' exit = 0\n  evidence client-scope Stop exit = 0\nPASS C12 CC plugin boundary hooks\n  evidence 10k*5*83.6k = 4.18B = 4180000000\n  evidence 1% addressable ~42M = 41800000\nPASS C13 at-scale math consistency\n\nALL 13/13 CLAIM PROBES PASSED\n"
+    },
+    {
+      "id": "witness",
+      "label": "witness",
+      "text": "#!/usr/bin/env python3\n\"\"\"Compressed-time mock-API witness: a REAL keepalive loop against a REAL\nlocalhost HTTP server (stdlib), with the TTL shrunk so a ~20s run exercises a\nfull sub-TTL cadence. Zero external network; the only bytes on the wire are\n127.0.0.1. Proves the loop's pacing mechanism end-to-end: each touch lands\nbefore the TTL expires, spaced by >= interval.\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport sys\nimport threading\nimport time\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nROOT = Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\n\nfrom prompt_cache_keepalive import KeepaliveConfig, PromptCacheKeepalive, TouchResult\n\nTAGS = []  # (unix_ts, request_snippet)\n\nSYSTEM = \"PREFIX-SYSTEM-BLOCK\"\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_POST(self):\n        n = int(self.headers.get(\"content-length\", 0))\n        body = self.rfile.read(n).decode()\n        TAGS.append((time.time(), body[:120]))\n        resp = json.dumps({\"usage\": {\"cache_read_input_tokens\": 8800, \"output_tokens\": 1}}).encode()\n        self.send_response(200)\n        self.send_header(\"content-type\", \"application/json\")\n        self.send_header(\"content-length\", str(len(resp)))\n        self.end_headers()\n        self.wfile.write(resp)\n    def log_message(self, *a):\n        pass\n\ndef main() -> int:\n    srv = HTTPServer((\"127.0.0.1\", 0), Handler)\n    port = srv.server_address[1]\n    threading.Thread(target=srv.serve_forever, daemon=True).start()\n\n    def touch() -> TouchResult:\n        payload = json.dumps({\n            \"model\": \"mock-claude\",\n            \"max_tokens\": 1,\n            \"system\": [{\"type\": \"text\", \"text\": SYSTEM,\n                        \"cache_control\": {\"type\": \"ephemeral\"}}],\n            \"messages\": [{\"role\": \"user\", \"content\": \".\"}],\n        })\n        req = Request(f\"http://127.0.0.1:{port}/v1/messages\", data=payload.encode(),\n                      headers={\"content-type\": \"application/json\"})\n        with urlopen(req, timeout=5) as r:\n            u = json.loads(r.read())[\"usage\"]\n        return TouchResult(ok=True, cache_read_tokens=u[\"cache_read_input_tokens\"],\n                           output_tokens=u[\"output_tokens\"])\n\n    # Compressed time: TTL 6s, margin 1s -> interval = max(5, 5) = 5s (the floor).\n    cfg = KeepaliveConfig(ttl_seconds=6.0, margin_seconds=1.0, max_touches=4)\n    keepalive = PromptCacheKeepalive(touch, cfg)\n    t0 = time.time()\n    stats = keepalive.run(is_active=lambda: True)\n    elapsed = time.time() - t0\n    srv.shutdown()\n\n    gaps = [round(TAGS[i][0] - TAGS[i-1][0], 3) for i in range(1, len(TAGS))]\n    in_window = [round(t - t0, 3) for t, _ in TAGS]\n    all_under_ttl = all(g \u003c cfg.ttl_seconds + 1e-9 for g in gaps)\n    all_at_least_interval = all(g >= cfg.interval() - 1e-9 for g in gaps)\n    all_cache_control = all(\"cache_control\" in b for _, b in TAGS)\n\n    transcript = {\n        \"compressed_config\": {\"ttl_seconds\": 6.0, \"margin_seconds\": 1.0,\n                              \"interval_seconds\": cfg.interval(), \"max_touches\": 4},\n        \"elapsed_seconds\": round(elapsed, 3),\n        \"touches\": len(TAGS),\n        \"touch_gaps_seconds\": gaps,\n        \"touch_offsets_from_start\": in_window,\n        \"every_gap_under_ttl\": all_under_ttl,\n        \"every_gap_at_least_interval\": all_at_least_interval,\n        \"every_request_carried_cache_control\": all_cache_control,\n        \"stats\": {\"touches_made\": stats.touches_made, \"touches_failed\": stats.touches_failed,\n                  \"cache_read_tokens\": stats.cache_read_tokens,\n                  \"output_tokens\": stats.output_tokens},\n    }\n    Path(ROOT, \"proof\", \"logs\").mkdir(parents=True, exist_ok=True)\n    Path(ROOT, \"proof\", \"logs\", \"witness.json\").write_text(json.dumps(transcript, indent=2))\n\n    verdict = \"VERIFIED\" if (len(TAGS) == 4 and all_under_ttl and all_at_least_interval\n                             and all_cache_control and stats.touches_made == 4\n                             and stats.cache_read_tokens == 35200) else \"FAILED\"\n    print(json.dumps(transcript, indent=2))\n    print(f\"WITNESS: {verdict}\")\n    return 0 if verdict == \"VERIFIED\" else 1\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+    },
+    {
+      "id": "witnesslog",
+      "label": "witnesslog",
+      "text": "{\n  \"compressed_config\": {\n    \"ttl_seconds\": 6.0,\n    \"margin_seconds\": 1.0,\n    \"interval_seconds\": 5.0,\n    \"max_touches\": 4\n  },\n  \"elapsed_seconds\": 20.05,\n  \"touches\": 4,\n  \"touch_gaps_seconds\": [\n    5.011,\n    5.005,\n    5.007\n  ],\n  \"touch_offsets_from_start\": [\n    5.026,\n    10.037,\n    15.042,\n    20.049\n  ],\n  \"every_gap_under_ttl\": true,\n  \"every_gap_at_least_interval\": true,\n  \"every_request_carried_cache_control\": true,\n  \"stats\": {\n    \"touches_made\": 4,\n    \"touches_failed\": 0,\n    \"cache_read_tokens\": 35200,\n    \"output_tokens\": 4\n  }\n}\nWITNESS: VERIFIED\n"
+    },
+    {
+      "id": "idem",
+      "label": "idem",
+      "text": "88bbdc754eb5e847c68f448ce0dd1e5147ada4df37a4f6317f4dece67c93a2a4  proof/logs/probes_run1.log\n88bbdc754eb5e847c68f448ce0dd1e5147ada4df37a4f6317f4dece67c93a2a4  proof/logs/probes_run2.log\n# ultracode H-UC-IDEM: a repeat run makes ZERO new provider calls; f∘f = f\n"
+    },
+    {
+      "id": "docs",
+      "label": "docs",
+      "text": " non-tool-result user block causes prior thinking blocks to be stripped; on Opus 4.5+/Sonnet 4.6+ they are kept\n\n\nOn earlier Opus/Sonnet models and all Haiku models, all previous thinking blocks are removed from context at this point. On Opus 4.5+ and Sonnet 4.6+, prior thinking blocks are kept by default and remain part of the cached prefix.\n\nFor more detailed information, see Thinking and prompt caching.\n\nCache storage and sharing\n\n\nPrompt caching uses workspace-level isolation. Caches are isolated per workspace, ensuring data separation between workspaces within the same organization. This applies to the Claude API, Claude Platform on AWS, and Microsoft Foundry; Bedrock and Google Cloud maintain organization-level cache isolation. If you use multiple workspaces, review your caching strategy to account for this difference.\n\nOrganization and workspace isolation: Caches are isolated between organizations. Different organizations never share caches, even if they use identical prompts. Caches are also isolated per workspace within an organization on the Claude API, Claude Platform on AWS, and Microsoft Foundry; Bedrock and Google Cloud use organization-level isolation only.\n\nExact matching: Cache hits require 100% identical prompt segments, including all text and images up to and including the block marked with cache control.\n\nOutput token generation: Prompt caching has no effect on output token generation. The response you receive is identical to what you would get if prompt caching were not used.\n\nBest practices for effective caching\n\nTo optimize prompt caching performance:\n\nStart with automatic caching for multi-turn conversations. It handles breakpoint management automatically.\n\nUse explicit block-level breakpoints when you need to cache different sections with different change frequencies.\n\nCache stable, reusable content like system instructions, background information, large contexts, or frequent tool definitions.\n\nPlace cached content at the prompt's beginning for best performance.\n\nUse cache breakpoints strategically to separate different cacheable prefix sections.\n\nPlace the breakpoint on the last block that stays identical across requests. For a prompt with a static prefix and a varying suffix (timestamps, per-request context, the incoming message), that is the end of the prefix, not the varying block.\n\nRegularly analyze cache hit rates and adjust your strategy as needed.\n\nOptimizing for different use cases\n\nTailor your prompt caching strategy to your scenario:\n\nConversational agents: Reduce cost and latency for extended conversations, especially those with long instructions or uploaded documents.\n\nCoding assistants: Improve autocomplete and codebase Q&A by keeping relevant sections or a summarized version of the codebase in the prompt.\n\nLarge document processing: Incorporate complete long-form material including images in your prompt without increasing response latency.\n\nDetailed instruction sets: Share extensive lists of instructions, procedures, and examples to fine-tune Claude's responses. Developers often include an example or two in the prompt, but with prompt caching you can get even better performance by including 20+ diverse examples of high quality answers.\n\nAgentic tool use: Enhance performance for scenarios involving multiple tool calls and iterative code changes, where each step typically requires a new API call.\n\nTalk to books, papers, documentation, podcast transcripts, and other longform content: Bring any knowledge base alive by embedding the entire document(s) into the prompt, and letting users ask it questions.\n\nTroubleshooting common issues\n\nIf experiencing unexpected behavior:\n\n\nCache diagnostics (beta) has the API compare consecutive requests and report exactly where the prompt prefix diverged, which automatically handles many of the steps in this list.\n\nEnsure cached sections are identical across calls. For explicit breakpoints, verify that cache_control markers are in the same locations\n\nCheck that calls are made within the cache lifetime (5 minutes by default)\n\nVerify that tool_choice, image usage, the thinking configuration, and output_config.effort remain consistent between calls\n\nValidate that you are caching at least the minimum number of tokens for your model and platform (see Cache limitations)\n\nConfirm your breakpoint is on a block that stays identical across requests. Cache writes happen only at the breakpoint, and if that block changes (timestamps, per-request context, the incoming message), the prefix hash never matches. The lookback does not find stable content behind the breakpoint; it only finds entries that earlier requests wrote at their own breakpoints\n\nVerify that the keys in your tool_use content blocks have stable ordering as some languages (for example, Swift, Go) randomize key order during JSON conversion, breaking caches\n\nUse cache diagnostics to have the API compare consecutive requests and report which part of the prompt diverged\n\n\n\nChanges to tool_choice or the presence/absence of images anywhere in the prompt will invalidate the cache, requiring a new cache entry to be created. For more details on cache invalidation, see What invalidates the cache.\n\n1-hour cache duration\n\nIf you find that 5 minutes is too short, Anthropic also offers a 1-hour cache duration at additional cost.\n\n\nThe 1-hour cache duration is available on the Claude API, Amazon Bedrock, Amazon Bedrock (Opus 4.6 and earlier), Claude Platform on AWS, Google Cloud, and Microsoft Foundry.\n\nTo use the extended cache, include ttl in the cache_control definition like this:\n\n\"cache_control\": {\n \"type\": \"ephemeral\",\n \"ttl\": \"1h\"\n}\n\n\nThe response includes detailed cache information like the following:\n\nOutput\n\n\n{\n \"usage\": {\n \"input_tokens\": 2048,\n \"cache_read_input_tokens\": 1800,\n \"cache_creation_input_tokens\": 248,\n \"output_tokens\": 503,\n\n \"cache_creation\": {\n \"ephemeral_5m_input_tokens\": 148,\n \"ephemeral_1h_input_tokens\": 100\n }\n }\n}\n\nNote that the current cache_creation_input_tokens field equals the sum of the values in the cache_creation object.\n\nIf you see ephemeral_5m_input_tokens writes you didn't request while using server tools such as web search, see Tool use with prompt caching.\n\nWhen to use the 1-hour cache\n\nIf you have prompts that are used at a regular cadence (that is, system prompts that are used more frequently than every 5 minutes), continue to use the 5-minute cache, because this will continue to be refreshed at no additional charge.\n\nThe 1-hour cache is best used in the following scenarios:\n\nWhen you have prompts that are likely used less frequently than 5 minutes, but more frequently than every hour. For example, when an agentic side-agent will take longer than 5 minutes, or when storing a long chat conversation with a user and you generally expect that user may not respond in the next 5 minutes.\n\nWhen latency is important and your follow up prompts may be sent beyond 5 minutes.\n\nWhen you want to improve your rate limit utilization, because cache hits are not deducted against your rate limit.\n\n\n\nThe 5-minute and 1-hour cache behave the same with respect to latency. You will generally see improved time-to-first-token for long documents.\n\nMixing different TTLs\n\nYou can use both 1-hour and 5-minute cache controls in the same request, but with an important constraint: Cache entries with longer TTL must appear before shorter TTLs (that is, a 1-hour cache entry must appear before any 5-minute cache entries).\n\nWhen mixing TTLs, the API determines three billing locations in your prompt:\n\nPosition A: The token count at the highest cache hit (or 0 if no hits).\n\nPosition B: The token count at the highest 1-hour cache_control block after A (or equals A if none exist).\n\nPosition C: The token count at the last cache_control block.\n\n\n\nIf B and/or C are larger than A, they will necessarily be cache misses, because A is the highest cache hit.\n\nYou'll be charged for:\n\nCache read tokens for A.\n\n1-hour cache write tokens for (B - A).\n\n5-minute cache write tokens for (C - B).\n\nHere are three examples. This depicts the input tokens of 3 requests, each of which has different cache hits and cache misses. Each has a different calculated pricing, shown in the colored boxes, as a result.\n\nPre-warming the cache\n\nCache pre-warming lets you load your system prompt or tool definitions into the prompt cache before a user triggers a real request. This eliminates the cache-miss latency penalty on the first user interaction, reducing time-to-first-token (TTFT) for latency-sensitive applications.\n\nHow it works\n\nSet max_tokens: 0 in your request. The API reads your prompt into the model and writes the cache at any cache_control breakpoint, then returns immediately without generating any output. The response has an empty content array, stop_reason: \"max_tokens\", and a fully populated usage block.\n\nPlace the cache_control breakpoint on the last block that is shared with the follow-up request (typically your system prompt or tool definitions), not on the placeholder user message. Otherwise the cache entry is keyed to the placeholder and the follow-up request won't hit it. Use the same thinking configuration and output_config.effort as your follow-up requests too: those values are rendered into the prompt (see What invalidates the cache), so a pre-warm with a different configuration can write an entry your real traffic never hits. This means using an explicit cache breakpoint rather than automatic caching, since automatic caching places the breakpoint on the last block, which here is the placeholder. The placeholder user message can be any string with non-whitespace content (the examples here use \"warmup\"); its content is read into the model but never answered.\n\n\nA pre-warm request incurs a cache write charge if the prefix is not already cached, the same as any other request. Check usage.cache_creation_input_tokens in the response to confirm a write occurred. Zero output tokens are billed.\n\ncURLCLIPythonTypeScriptC#GoJavaPHPRuby\n\n\nclient = anthropic.Anthropic()\n\n# Fire this before users arrive to warm the shared system-prompt cache.\nprewarm = client.messages.create(\n model=\"claude-opus-5\",\n max_tokens=0,\n system=[\n {\n \"type\": \"text\",\n \"text\": \"You are an expert software engineer with deep knowledge of distributed systems...\",\n \"cache_control\": {\"type\": \"ephemeral\"},\n }\n ],\n messages=[{\"role\": \"user\", \"content\": \"warmup\"}],\n)\nprint(prewarm.stop_reason) # \"max_tokens\"\nprint(prewarm.content) # []\nprint(prewarm.usage)\n\nThe API returns an empty content array:\n\nOutput\n\n\n{\n \"id\": \"msg_01XFDUDYJgAACzvnptvVoYEL\",\n \"type\": \"message\",\n \"role\": \"assistant\",\n \"content\": [],\n \"model\": \"claude-opus-5\",\n \"stop_reason\": \"max_tokens\",\n \"stop_sequence\": null,\n \"usage\": {\n \"input_tokens\": 8,\n \"cache_creation_input_tokens\": 5120,\n \"cache_read_input_tokens\": 0,\n \"cache_creation\": {\n \"ephemeral_5m_input_tokens\": 5120,\n \"ephemeral_1h_input_tokens\": 0\n },\n \"iterations\": [\n {\n \"input_tokens\": 8,\n \"output_tokens\": 0,\n \"cache_read_input_tokens\": 0,\n \"cache_creation_input_tokens\": 5120,\n \"cache_creation\": {\n \"ephemeral_5m_input_tokens\": 5120,\n \"ephemeral_1h_input_tokens\": 0\n },\n \"type\": \"message\"\n }\n ],\n \"output_tokens\": 0,\n \"service_tier\": \"standard\",\n \"inference_geo\": \"global\"\n }\n}\n\nTypical usage pattern\n\nFire a pre-warm request when your application starts (or on a scheduled interval), then send real user requests after the pre-warm completes:\n\ncURLCLIPythonTypeScriptC#GoJavaPHPRuby\n\n\nclient = anthropic.Anthropic()\n\nSYSTEM_PROMPT = [\n {\n \"type\": \"text\",\n \"text\": \"You are an expert software engineer with deep knowledge of distributed systems...\",\n \"cache_control\": {\"type\": \"ephemeral\"},\n }\n]\n\ndef prewarm_cache() -> None:\n \"\"\"Call this at application startup or on a scheduled interval.\"\"\"\n client.messages.create(\n model=\"claude-opus-5\",\n max_tokens=0,\n system=SYSTEM_PROMPT,\n messages=[{\"role\": \"user\", \"content\": \"warmup\"}],\n )\n\ndef respond(user_message: str) -> anthropic.types.Message:\n \"\"\"The real user request; benefits from a warm cache.\"\"\"\n return client.messages.create(\n model=\"claude-opus-5\",\n max_tokens=1024,\n system=SYSTEM_PROMPT,\n messages=[{\"role\": \"user\", \"content\": user_message}],\n )\n\n# Warm the cache before any user traffic arrives.\nprewarm_cache()\n\n# Later, when the user submits a message, the system-prompt prefix is already cached.\nresponse = respond(\"How do I implement a binary search tree?\")\nfor block in response.content:\n if block.type == \"text\":\n print(block.text)\n\nKeep in mind that the cache TTL still applies. For the default 5-minute cache, send a new pre-warm request at least every 5 minutes to keep the cache warm. For longer gaps between user requests, use the 1-hour cache duration instead.\n\nLimitations\n\nA max_tokens: 0 request is rejected with an invalid_request_error if any of the following are set, since each implies output that a zero-token budget cannot produce:\n\nstream: true\n\nExtended thinking (thinking.type: \"enabled\")\n\nStructured outputs (output_config.format)\n\ntool_choice of {\"type\": \"tool\", ...} or {\"type\": \"any\"}\n\nmax_tokens: 0 is also rejected inside a Message Batches request. Pre-warming targets time-to-first-token, which does not apply to batch processing, and a cache entry written during batch processing would likely expire before the follow-up request runs.\n\nReplacing the max_tokens=1 workaround\n\nBefore max_tokens: 0 was available, some applications used max_tokens: 1 warm-up calls to achieve the same effect. The max_tokens: 0 approach is preferred: no output is produced, so there is no single-token reply to discard, no output tokens are billed, and the intent of the request is unambiguous.\n\nPrompt caching examples\n\nTo help you get started with prompt caching, the prompt caching cookbook provides detailed examples and best practices.\n\nThe following code snippets showcase various prompt caching patterns. These examples demonstrate how to implement caching in different scenarios, helping you understand the practical applications of this feature:\n\nLarge context caching example\n\nCaching tool definitions\n\nContinuing a multi-turn conversation\n\nPutting it all together: Multiple cache breakpoints\n\nData retention\n\nPrompt caching (both automatic and explicit) is ZDR eligible. Anthropic does not store the raw text of your prompts or Claude's responses.\n\nKV (key-value) cache representations and cryptographic hashes of cached content are held in memory only and are not stored at rest. Cached entries have a minimum lifetime of 5 minutes (standard) or 1 hour (extended), after which they are promptly, though not immediately, deleted. Cache entries are isolated between organizations and, on the Claude API, Claude Platform on AWS, and Microsoft Foundry, between workspaces within an organization.\n\nFor ZDR eligibility across all features, see API and data retention.\n\nFAQ\n\nDo I need multiple cache breakpoints or is one at the end sufficient?\n\nDo cache breakpoints add extra cost?\n\nHow do I calculate total input tokens from the usage fields?\n\nWhat is the cache lifetime?\n\nWhen does the cache lifetime start?\n\nHow many cache breakpoints can I use?\n\nIs prompt caching available for all models?\n\nHow does prompt caching work with thinking?\n\nHow do I enable prompt caching?\n\nCan I use prompt caching with other API features?\n\nHow does prompt caching affect pricing?\n\nCan I manually clear the cache?\n\nHow can I track the effectiveness of my caching strategy?\n\nWhat can break the cache?\n\nHow does prompt caching handle privacy and data separation?\n\nCan I use prompt caching with the Batches API?\n\nWhy am I seeing the error `AttributeError: 'Beta' object has no attribute 'prompt_caching'` in Python?\n\nWhy am I seeing 'TypeError: Cannot read properties of undefined (reading 'messages')'?\n\nWas this page helpful?\n\n\n"
+    }
+  ],
+  "citations": [
+    {
+      "id": "c1",
+      "claim": "The keepalive defaults encode the 300s TTL premise",
+      "source_id": "keepalive",
+      "quote": "ttl_seconds: float = 300.0           # provider cache TTL (Anthropic 5-min default)"
+    },
+    {
+      "id": "c2",
+      "claim": "interval() is TTL minus margin, floored against busy-looping",
+      "source_id": "keepalive",
+      "quote": "return max(self.min_interval_seconds, self.ttl_seconds - self.margin_seconds)"
+    },
+    {
+      "id": "c3",
+      "claim": "The loop is bounded by the touch cap AND the activity predicate",
+      "source_id": "keepalive",
+      "quote": "while self.stats.touches_made \u003c self._cfg.max_touches and is_active():"
+    },
+    {
+      "id": "c4",
+      "claim": "A failed touch stops the loop immediately",
+      "source_id": "keepalive",
+      "quote": "if not self.touch_once().ok:\n                break"
+    },
+    {
+      "id": "c5",
+      "claim": "README's 9-minute example saves 83,600 token-equivalents",
+      "source_id": "readme",
+      "quote": "# -> 83_600.0   saved on a 9-minute idle that resumes"
+    },
+    {
+      "id": "c6",
+      "claim": "Breakeven resume probability: 0.174",
+      "source_id": "readme",
+      "quote": "# -> 0.174      keepalive wins whenever the session is >17% likely to resume"
+    },
+    {
+      "id": "c7",
+      "claim": "Cap-exhaustion regime reported as an honest loss",
+      "source_id": "readme",
+      "quote": "12 | yes | **−105,600 tok** (honest loss) |"
+    },
+    {
+      "id": "c8",
+      "claim": "The library never imports an LLM SDK",
+      "source_id": "readme",
+      "quote": "the library never imports an SDK (see examples/)."
+    },
+    {
+      "id": "c9",
+      "claim": "Zero runtime dependencies",
+      "source_id": "pyproject",
+      "quote": "dependencies = []"
+    },
+    {
+      "id": "c10",
+      "claim": "README promises 95 network-free tests",
+      "source_id": "readme",
+      "quote": "pytest -q          # 95 tests, network-free"
+    },
+    {
+      "id": "c11",
+      "claim": "The shipped suite passes: 95 passed",
+      "source_id": "probeslog",
+      "quote": "evidence pytest result = '95 passed'"
+    },
+    {
+      "id": "c12",
+      "claim": "All 13 adversarial falsification probes survived",
+      "source_id": "probeslog",
+      "quote": "ALL 13/13 CLAIM PROBES PASSED"
+    },
+    {
+      "id": "c13",
+      "claim": "Compaction keeps the most-recent K turns byte-identical",
+      "source_id": "compaction",
+      "quote": "recent = msgs[-keep_recent_turns:] if keep_recent_turns \u003c len(msgs) else msgs"
+    },
+    {
+      "id": "c14",
+      "claim": "Compaction targets ~4x on a typical 88k prefix",
+      "source_id": "compaction",
+      "quote": "(higher is better; ≥ 4 on a typical 88k prefix)."
+    },
+    {
+      "id": "c15",
+      "claim": "COLD is returned ONLY where it net-saves",
+      "source_id": "coldecon",
+      "quote": "COLD is returned ONLY where it\n    net-saves; WARM/HOT/NONE everywhere it would lose."
+    },
+    {
+      "id": "c16",
+      "claim": "Fail-closed scope allowlist refuses client scopes",
+      "source_id": "coldstore",
+      "quote": "if not self._scope.is_cold_safe(scope):\n            raise PermissionError(f\"scope {scope!r} denied COLD persistence (fail-closed)\")"
+    },
+    {
+      "id": "c17",
+      "claim": "Canonical secret shapes scrubbed before write",
+      "source_id": "readme",
+      "quote": "and keychain locators are scrubbed before write;"
+    },
+    {
+      "id": "c18",
+      "claim": "Entries shred on page-back",
+      "source_id": "coldstore",
+      "quote": "if self._cfg.shred_on_pageback:\n            with file_lock(self._lock_path):\n                self._shred(self._slot_path(ref.slot))"
+    },
+    {
+      "id": "c19",
+      "claim": "0600 files under a 0700 dir (probe-measured)",
+      "source_id": "probeslog",
+      "quote": "evidence file mode 0600 = 384\nevidence dir mode 0700 = 448"
+    },
+    {
+      "id": "c20",
+      "claim": "A refused COLD write is a silent non-event in the Stop hook",
+      "source_id": "stop",
+      "quote": "A scope-denied or redaction-refused write is a silent non-event (never breaks the Stop)."
+    },
+    {
+      "id": "c21",
+      "claim": "SessionStart pages context back verbatim (probe-measured)",
+      "source_id": "probeslog",
+      "quote": "evidence SessionStart stdout verbatim = 'HELLO-CTX\\n'"
+    },
+    {
+      "id": "c22",
+      "claim": "Anthropic docs: cache minimum lifetime 5 minutes",
+      "source_id": "docs",
+      "quote": "Cached entries have a minimum lifetime of 5 minutes (standard) or 1 hour (extended), after which they are promptly, though not immediately, deleted."
+    },
+    {
+      "id": "c23",
+      "claim": "Anthropic docs: calls must land within the 5-minute lifetime",
+      "source_id": "docs",
+      "quote": "Check that calls are made within the cache lifetime (5 minutes by default)"
+    },
+    {
+      "id": "c24",
+      "claim": "Compressed-time live loop: every touch landed under TTL and at least interval apart",
+      "source_id": "witnesslog",
+      "quote": "WITNESS: VERIFIED"
+    },
+    {
+      "id": "c25",
+      "claim": "At-scale math: ~4.18B token-equivalents/day",
+      "source_id": "readme",
+      "quote": "10,000 × 5 × ~83,600 saved  ≈  4.18 billion token-equivalents / day"
+    },
+    {
+      "id": "c26",
+      "claim": "Honest limitation: it prevents the miss, it does not shrink the prefix",
+      "source_id": "readme",
+      "quote": "It prevents the miss; it doesn't shrink the prefix."
+    },
+    {
+      "id": "c27",
+      "claim": "Honest COLD framing: zero token cost is only the disk leg",
+      "source_id": "readme",
+      "quote": "\"Zero token cost\" is true only for the disk write/read leg."
+    },
+    {
+      "id": "c28",
+      "claim": "GRASP Polymorphism: injectable ColdStore protocol",
+      "source_id": "coldstore",
+      "quote": "class ColdStore(Protocol):\n    \"\"\"The injectable COLD-store boundary (dependency inversion).\"\"\""
+    },
+    {
+      "id": "c29",
+      "claim": "GRASP Controller: one small pure boundary module behind three thin hooks",
+      "source_id": "boundary",
+      "quote": "Kept deliberately small and pure so the three hook entry-points are thin wrappers."
+    },
+    {
+      "id": "c30",
+      "claim": "GRASP Indirection + Protected Variations: platform lock shim degrades explicitly",
+      "source_id": "_locking",
+      "quote": "If neither is available the lock degrades to a no-op (single-process correctness only)"
+    },
+    {
+      "id": "c31",
+      "claim": "GRASP Information Expert: filesystem-authoritative ring state",
+      "source_id": "coldstore",
+      "quote": "State is FILESYSTEM-authoritative — slots are derived from existing files under a per-OS advisory lock, so concurrent processes and fresh instances stay consistent and no write is lost."
+    },
+    {
+      "id": "c32",
+      "claim": "Idempotent proof: two probe runs byte-identical",
+      "source_id": "idem",
+      "quote": "88bbdc754eb5e847c68f448ce0dd1e5147ada4df37a4f6317f4dece67c93a2a4  proof/logs/probes_run1.log\n88bbdc754eb5e847c68f448ce0dd1e5147ada4df37a4f6317f4dece67c93a2a4  proof/logs/probes_run2.log"
+    }
+  ]
+};
+window.RECEIPT_FP = "fb30c78bb4b8d48b240edef754fe0f876cde9e20232da8f5dd75d45b6092b065";
+window.RECEIPT_ID = "REC-FB30C78BB4B8";
+/* verify_core.js - GRASP cite.verify arithmetic, reimplemented in plain JS.
+ * Mirrors grasp/cite_verify.py (HAPPI/1.3 cite.verify). Deterministic ladder:
+ *   exact substring -> whitespace + typographic-tolerant ("fuzzy") -> not_found.
+ * Normalisation is length-preserving, so offsets index the ORIGINAL source.
+ * Conservative ES5 so it runs identically in browsers, Node and JXA.
+ * SPDX-License-Identifier: AGPL-3.0-only  (mirror of CodeTonight SA reference)
+ */
+(function (global) {
+  'use strict';
+
+  /* ---- typographic fold (length-preserving, mirrors _CV_TYPO) ---- */
+  var TYPO = {};
+  TYPO[0x2010] = '-'; TYPO[0x2011] = '-'; TYPO[0x2012] = '-'; TYPO[0x2013] = '-';
+  TYPO[0x2014] = '-'; TYPO[0x2015] = '-';
+  TYPO[0x2018] = "'"; TYPO[0x2019] = "'"; TYPO[0x201B] = "'";
+  TYPO[0x201C] = '"'; TYPO[0x201D] = '"'; TYPO[0x201F] = '"';
+  TYPO[0x00A0] = ' '; TYPO[0x2007] = ' '; TYPO[0x2009] = ' '; TYPO[0x202F] = ' ';
+
+  function typoFold(s) {
+    var out = '', i, c, r;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      r = TYPO[c];
+      out += (r === undefined) ? s.charAt(i) : r;
+    }
+    return out;
+  }
+
+  function escapeRegExp(s) {
+    var out = '', i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      out += ('^$\\.*+?()[]{}|'.indexOf(c) !== -1) ? '\\' + c : c;
+    }
+    return out;
+  }
+
+  /* ---- verify ladder: returns {status, start, end} ---- */
+  function verify(quote, sourceText) {
+    var q = (quote == null ? '' : String(quote)).trim();
+    if (q === '') return { status: 'not_found', start: -1, end: -1 };
+    var idx = sourceText.indexOf(q);
+    if (idx !== -1) return { status: 'verified', start: idx, end: idx + q.length };
+    var toks = typoFold(q).split(/\s+/).filter(function (t) { return t.length > 0; });
+    if (toks.length === 0) return { status: 'not_found', start: -1, end: -1 };
+    var re = new RegExp(toks.map(escapeRegExp).join('\\s+'));
+    var m = re.exec(typoFold(sourceText));
+    if (m) return { status: 'fuzzy', start: m.index, end: m.index + m[0].length };
+    return { status: 'not_found', start: -1, end: -1 };
+  }
+
+  /* ---- canonical JSON: matches python json.dumps(sort_keys=True,
+   *      separators=(',',':'), ensure_ascii=True) on str/bool/null/int/array/obj ---- */
+  function escStr(s) {
+    var j = JSON.stringify(s);
+    var out = '', i, c, hex;
+    for (i = 0; i < j.length; i++) {
+      c = j.charCodeAt(i);
+      if (c > 0x7f) {
+        hex = c.toString(16);
+        while (hex.length < 4) hex = '0' + hex;
+        out += '\\u' + hex;
+      } else {
+        out += j.charAt(i);
+      }
+    }
+    return out;
+  }
+
+  function canonical(obj) {
+    var t = typeof obj;
+    if (obj === null) return 'null';
+    if (t === 'string') return escStr(obj);
+    if (t === 'boolean') return obj ? 'true' : 'false';
+    if (t === 'number') {
+      if (isFinite(obj) && Math.floor(obj) === obj) return String(obj);
+      return 'null'; /* floats are rejected by the generator; keep parity strict */
+    }
+    if (Array.isArray(obj)) {
+      var a = [], i;
+      for (i = 0; i < obj.length; i++) a.push(canonical(obj[i]));
+      return '[' + a.join(',') + ']';
+    }
+    if (t === 'object') {
+      var keys = Object.keys(obj).sort();
+      var p = [], k;
+      for (k = 0; k < keys.length; k++) p.push(escStr(keys[k]) + ':' + canonical(obj[keys[k]]));
+      return '{' + p.join(',') + '}';
+    }
+    return 'null';
+  }
+
+  /* ---- sha-256 (pure JS; input: UTF-8 bytes) ---- */
+  function utf8Bytes(str) {
+    var bytes = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var c2 = str.charCodeAt(i + 1);
+        if (c2 >= 0xdc00 && c2 <= 0xdfff) {
+          var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+          bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f),
+                     0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+          i++;
+        } else bytes.push(0xef, 0xbf, 0xbd);
+      } else if (c >= 0xdc00 && c <= 0xdfff) bytes.push(0xef, 0xbf, 0xbd);
+      else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+    }
+    return bytes;
+  }
+
+  var sha256 = (function () {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    return function (bytes) {
+      var l = bytes.length;
+      var bitlenHi = Math.floor((l * 8) / 0x100000000);
+      var bitlenLo = (l * 8) >>> 0;
+      var paddedLen = (((l + 9 + 63) >> 6) << 6);
+      var buf = new Uint8Array(paddedLen);
+      buf.set(bytes);
+      buf[l] = 0x80;
+      var dv = new DataView(buf.buffer);
+      dv.setUint32(paddedLen - 8, bitlenHi);
+      dv.setUint32(paddedLen - 4, bitlenLo);
+      var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a,
+          h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      var w = new Int32Array(64);
+      var off, i;
+      for (off = 0; off < paddedLen; off += 64) {
+        for (i = 0; i < 16; i++) w[i] = dv.getInt32(off + i * 4);
+        for (i = 16; i < 64; i++) {
+          var s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          var s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+        }
+        var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (i = 0; i < 64; i++) {
+          var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          var ch = (e & f) ^ (~e & g);
+          var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+          var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          var maj = (a & b) ^ (a & c) ^ (b & c);
+          var t2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+        h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+      }
+      function hex32(n) { n = n >>> 0; var s = n.toString(16); while (s.length < 8) s = '0' + s; return s; }
+      return hex32(h0) + hex32(h1) + hex32(h2) + hex32(h3) +
+             hex32(h4) + hex32(h5) + hex32(h6) + hex32(h7);
+    };
+  })();
+
+  function sha256Hex(str) { return sha256(utf8Bytes(str)); }
+
+  /* ---- provenance record, mirrors cite_verify.process() ---- */
+  function verifyAll(data) {
+    var sources = data.sources || [];
+    var citations = data.citations || [];
+    var byId = {}, srcMeta = {}, i;
+    for (i = 0; i < sources.length; i++) {
+      byId[sources[i].id] = sources[i].text;
+      srcMeta[sources[i].id] = { sha256: sha256Hex(sources[i].text), chars: sources[i].text.length };
+    }
+    var tally = { verified: 0, fuzzy: 0, not_found: 0 };
+    var results = [], j;
+    for (j = 0; j < citations.length; j++) {
+      var c = citations[j];
+      var src = byId[c.source_id];
+      var v = (src === undefined)
+        ? { status: 'not_found', start: -1, end: -1 }
+        : verify(c.quote, src);
+      tally[v.status] = (tally[v.status] || 0) + 1;
+      results.push({ id: c.id, source_id: c.source_id, status: v.status, start: v.start, end: v.end });
+    }
+    var grounded = tally.verified + tally.fuzzy;
+    var g = Math.round((grounded / Math.max(citations.length, 1)) * 1000) / 1000;
+    return { sources: srcMeta, citations: results, tally: tally, grounding_rate: g };
+  }
+
+  function fingerprint(data) { return sha256Hex(canonical(data)); }
+
+  var CITE = {
+    typoFold: typoFold,
+    verify: verify,
+    canonical: canonical,
+    sha256Hex: sha256Hex,
+    utf8Bytes: utf8Bytes,
+    verifyAll: verifyAll,
+    fingerprint: fingerprint,
+    LADDER: 'exact substring -> whitespace+typographic-tolerant ("fuzzy") -> not_found'
+  };
+
+  global.CITE = CITE;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CITE;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var data = window.RECEIPT_DATA;
+  var fp = window.RECEIPT_FP;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function occurrences(text, q) {
+    var n = 0, i = 0;
+    while (i !== -1) { i = text.indexOf(q, i); if (i !== -1) { n++; i += q.length; } }
+    return n;
+  }
+
+  function renderResponse() {
+    var box = document.getElementById('response');
+    box.innerHTML = esc(data.response).replace(/\[(c\d+)\]/g,
+      '<button class="chip" data-cid="$1">[$1]</button>');
+  }
+
+  function renderCitations(record) {
+    var list = document.getElementById('citelist');
+    list.innerHTML = '';
+    var byId = {};
+    data.sources.forEach(function (s) { byId[s.id] = s; });
+    data.citations.forEach(function (c) {
+      var r = null;
+      record.citations.forEach(function (x) { if (x.id === c.id) r = x; });
+      var src = byId[c.source_id];
+      var card = el('section', 'ccard');
+      card.dataset.cid = c.id;
+      card.dataset.verdict = r.status;
+      var top = el('div', 'cquote');
+      top.appendChild(el('span', 'cmark', '“'));
+      top.appendChild(document.createTextNode(c.quote));
+      top.appendChild(el('span', 'cmark', '”'));
+      card.appendChild(top);
+
+      var stamp = el('span', 'stamp');
+      if (r.status === 'verified') { stamp.className = 'stamp ok'; stamp.textContent = '✓ VERIFIED'; }
+      else if (r.status === 'fuzzy') { stamp.className = 'stamp ok'; stamp.textContent = '✓ VERIFIED ≈'; }
+      else { stamp.className = 'stamp bad'; stamp.textContent = '✗ NOT-FOUND'; }
+      card.appendChild(stamp);
+
+      var detail = el('div', 'cdetail');
+      var mode;
+      if (r.status === 'verified')
+        mode = 'exact match · offsets [' + r.start + '–' + r.end + ']';
+      else if (r.status === 'fuzzy')
+        mode = 'typographic-tolerant (fuzzy) · offsets [' + r.start + '–' + r.end + ']';
+      else
+        mode = '0 occurrences at any tolerance · quote is not in source “' + (src ? src.id : '?') + '”';
+      detail.appendChild(el('span', 'mode', mode));
+      if (r.status === 'verified') {
+        var occ = occurrences(src.text, c.quote);
+        detail.appendChild(el('span', 'occ',
+          ' · ' + occ + ' occurrence' + (occ === 1 ? '' : 's') + ' in source'));
+      }
+      card.appendChild(detail);
+
+      if (c.note) card.appendChild(el('div', 'cnote', c.note));
+      var ref = el('div', 'csrc',
+        'src ' + (src ? src.id : '?') + ' · ' + (src ? src.title : 'unknown source') +
+        ' · sha256 ' + (record.sources[src ? src.id : ''] || {}).sha256 + '' );
+      card.appendChild(ref);
+      list.appendChild(card);
+    });
+  }
+
+  function renderSources(record) {
+    var list = document.getElementById('srclist');
+    list.innerHTML = '';
+    data.sources.forEach(function (s) {
+      var det = el('details', 'src');
+      var sum = el('summary');
+      sum.appendChild(el('span', 'srctitle', s.title));
+      sum.appendChild(el('span', 'srcmeta',
+        '  ' + record.sources[s.id].chars + ' chars · sha256 ' +
+        record.sources[s.id].sha256.slice(0, 16) + '…'));
+      det.appendChild(sum);
+      if (s.url) {
+        var a = el('a', 'srcurl', s.url);
+        a.href = s.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        det.appendChild(a);
+      }
+      det.appendChild(el('pre', 'srctext', s.text));
+      list.appendChild(det);
+    });
+  }
+
+  function renderGrounding(record) {
+    var pct = Math.round(record.grounding_rate * 100);
+    document.getElementById('gvalue').textContent = pct + '%';
+    document.getElementById('tally').textContent =
+      record.tally.verified + ' verified · ' + record.tally.fuzzy + ' fuzzy · ' +
+      record.tally.not_found + ' not_found';
+  }
+
+  function renderIntegrity() {
+    var recomputed = CITE.fingerprint(data);
+    var ok = recomputed === fp;
+    var box = document.getElementById('integrity');
+    box.className = 'integrity ' + (ok ? 'ok' : 'bad');
+    box.textContent = ok
+      ? '✓ INTEGRITY OK — embedded claim set re-hashes to ' + fp.slice(0, 16) + '…'
+      : '✗ INTEGRITY FAILED — content was altered after signing (embedded ' + fp.slice(0, 16) +
+        ' ≠ recomputed ' + recomputed.slice(0, 16) + ')';
+    var sc = document.getElementById('selfcheck');
+    sc.className = 'selfcheck ' + (ok ? 'ok' : 'bad');
+    sc.textContent = ok ? 'self-check ✓' : 'self-check ✗';
+  }
+
+  function renderBarcode() {
+    var box = document.getElementById('barcode');
+    box.innerHTML = '';
+    for (var i = 0; i < 64; i++) {
+      var bit = parseInt(fp.substr(i >> 2, 1), 16) & (1 << (3 - (i & 3)));
+      box.appendChild(el('span', 'bar' + (bit ? ' on' : '')));
+    }
+  }
+
+  function runVerify() {
+    var record = CITE.verifyAll(data);
+    renderResponse();
+    renderCitations(record);
+    renderSources(record);
+    renderGrounding(record);
+    renderIntegrity();
+    renderBarcode();
+    return record;
+  }
+
+  document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+  document.getElementById('btnRe').addEventListener('click', runVerify);
+  document.getElementById('response').addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.classList || !t.classList.contains('chip')) return;
+    var card = document.querySelector('.ccard[data-cid="' + t.dataset.cid + '"]');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 1300);
+    }
+  });
+  runVerify();
+})();
+</script>
+</body>
+</html>
