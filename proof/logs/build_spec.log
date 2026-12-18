@@ -1,0 +1,34 @@
+ c1  verified   keepalive  off=1997..2080  The keepalive defaults encode the 300s TTL premise
+ c2  verified   keepalive  off=2452..2529  interval() is TTL minus margin, floored against busy-looping
+ c3  verified   keepalive  off=4399..4469  The loop is bounded by the touch cap AND the activity predic
+ c4  verified   keepalive  off=4570..4620  A failed touch stops the loop immediately
+ c5  verified      readme  off=3744..3797  README's 9-minute example saves 83,600 token-equivalents
+ c6  verified      readme  off=3847..3923  Breakeven resume probability: 0.174
+ c7  verified      readme  off=4110..4153  Cap-exhaustion regime reported as an honest loss
+ c8  verified      readme  off=2480..2529  The library never imports an LLM SDK
+ c9  verified   pyproject  off=669..686  Zero runtime dependencies
+c10  verified      readme  off=13803..13846  README promises 95 network-free tests
+c11  verified   probeslog  off=1164..1200  The shipped suite passes: 95 passed
+c12  verified   probeslog  off=3583..3612  All 13 adversarial falsification probes survived
+c13  verified  compaction  off=5744..5821  Compaction keeps the most-recent K turns byte-identical
+c14  verified  compaction  off=5484..5532  Compaction targets ~4x on a typical 88k prefix
+c15  verified    coldecon  off=5616..5701  COLD is returned ONLY where it net-saves
+c16  verified   coldstore  off=10931..11062  Fail-closed scope allowlist refuses client scopes
+c17  verified      readme  off=11143..11191  Canonical secret shapes scrubbed before write
+c18  verified   coldstore  off=12360..12491  Entries shred on page-back
+c19     fuzzy   probeslog  off=2297..2357  0600 files under a 0700 dir (probe-measured)
+c20     fuzzy        stop  off=129..217  A refused COLD write is a silent non-event in the Stop hook
+c21  verified   probeslog  off=3104..3157  SessionStart pages context back verbatim (probe-measured)
+c22  verified        docs  off=14486..14634  Anthropic docs: cache minimum lifetime 5 minutes
+c23  verified        docs  off=4000..4074  Anthropic docs: calls must land within the 5-minute lifetime
+c24  verified  witnesslog  off=562..579  Compressed-time live loop: every touch landed under TTL and 
+c25  verified      readme  off=4563..4630  At-scale math: ~4.18B token-equivalents/day
+c26  verified      readme  off=12009..12060  Honest limitation: it prevents the miss, it does not shrink 
+c27  verified      readme  off=8221..8280  Honest COLD framing: zero token cost is only the disk leg
+c28  verified   coldstore  off=3249..3344  GRASP Polymorphism: injectable ColdStore protocol
+c29     fuzzy    boundary  off=69..151  GRASP Controller: one small pure boundary module behind thre
+c30     fuzzy    _locking  off=1297..1387  GRASP Indirection + Protected Variations: platform lock shim
+c31     fuzzy   coldstore  off=4781..4974  GRASP Information Expert: filesystem-authoritative ring stat
+c32  verified        idem  off=0..185  Idempotent proof: two probe runs byte-identical
+
+spec.json + spec-falsifier.json written; 32 citations all grounded

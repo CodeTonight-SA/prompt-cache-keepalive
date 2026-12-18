@@ -1,0 +1,84 @@
+  evidence ttl_seconds = 300.0
+  evidence margin_seconds = 30.0
+  evidence max_touches = 12
+PASS C01 defaults encode 300s TTL
+  evidence interval(300,30) = 270.0
+  evidence floor busy-loop (ttl=3,margin=2) = 5.0
+  evidence custom floor (ttl=6,margin=1) = 5.0
+PASS C02 interval 270s + busy-loop floor
+  evidence cap touches = 3
+  evidence cap sleeps = [270.0, 270.0, 270.0]
+  evidence cap stats read tokens = 26400
+  evidence cap stats output tokens = 3
+  evidence inactive touches = 0
+  evidence mid-loop touches = 1
+  evidence error touches_made = 0
+  evidence error touches_failed = 1
+PASS C03 loop cadence/cap/inactivity/error
+  evidence net 9min p=1 = 83600.0
+  evidence breakeven rounded = 0.174
+  evidence net 9min p=0 (waste) = -17600.0
+PASS C04 README economics 83,600 / 0.174
+  evidence touches for 67min = 12
+  evidence net 67min p=1 (honest loss) = -105600.0
+  evidence breakeven 67min (never worth it) = 1.0
+PASS C05 cap-exhaustion honesty -105,600
+  evidence library import-graph top-levels: stdlib + package only (scan clean, 15 files)
+PASS C06 provider-agnostic import graph
+  evidence project.dependencies = []
+PASS C07 zero runtime dependencies
+  evidence pytest result = '95 passed'
+  evidence tests/ import-scan clean: no socket/requests/httpx/urllib/http.client
+PASS C08 95 tests network-free green
+  evidence original tokens = 88000
+  evidence kept_verbatim_count = 6
+  evidence compacted[-6:] == messages[-6:] byte-identical (recent turns)
+  evidence every older turn replaced by [summary] head/tail digest (11+300+3+200 = 514 chars max)
+  evidence ratio >= 4 = True
+  evidence ratio = 4.91
+  evidence llm_summariser injected = 'user'
+  evidence estimate_tokens('abcd') = 1
+  evidence estimate_tokens('') = 1
+PASS C09 compaction byte-identical tail + 4x
+  evidence README example -> COLD = <Tier.COLD: 'cold'>
+  evidence short idle -> HOT = <Tier.HOT: 'hot'>
+  evidence coffee break -> WARM = <Tier.WARM: 'warm'>
+  evidence overnight cheap rebuild -> NONE = <Tier.NONE: 'none'>
+  evidence boundary win -> COLD = <Tier.COLD: 'cold'>
+  evidence boundary lose -> NONE = <Tier.NONE: 'none'>
+  evidence cold net vs rederivation (cheap) negative = -21250.0
+PASS C10 COLD tier economics gates
+  evidence scope 'client' denied (fail-closed allowlist)
+  evidence slot exists = True
+  evidence file mode 0600 = 384
+  evidence dir mode 0700 = 448
+  evidence redacted = True
+  evidence secrets scrubbed; bare 64-hex git SHA left intact
+  evidence redaction failure -> write refused (PermissionError)
+  evidence refused write left no file = []
+  evidence cross-scope read denied (channel isolation)
+  evidence page-back byte-identical = 'payload-A'
+  evidence shredded slot gone = False
+  evidence shred-on-pageback re-read = 'CacheMiss'
+  evidence overflow refuse = 'CacheMiss'
+  evidence evict_oldest slot0 gone = False
+  evidence expired pruned from list = []
+  evidence expired file shredded = []
+  evidence no tmp remnants = []
+PASS C11 COLD store fail-closed safety
+  evidence Stop hook exit = 0
+  evidence Stop offloaded entry = ['cc-session-boundary']
+  evidence SessionStart exit = 0
+  evidence SessionStart stdout verbatim = 'HELLO-CTX\n'
+  evidence paged-back entry shredded = []
+  evidence PreCompact offload = ['cc-session-boundary']
+  evidence malformed payload 'not json' exit = 0
+  evidence malformed payload '' exit = 0
+  evidence malformed payload '[]' exit = 0
+  evidence client-scope Stop exit = 0
+PASS C12 CC plugin boundary hooks
+  evidence 10k*5*83.6k = 4.18B = 4180000000
+  evidence 1% addressable ~42M = 41800000
+PASS C13 at-scale math consistency
+
+ALL 13/13 CLAIM PROBES PASSED
